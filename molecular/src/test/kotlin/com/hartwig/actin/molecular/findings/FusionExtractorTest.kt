@@ -4,7 +4,6 @@ import com.hartwig.actin.datamodel.molecular.driver.DriverLikelihood
 import com.hartwig.actin.datamodel.molecular.driver.FusionDriverType
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
 import com.hartwig.findings.datamodel.Fusion
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import com.hartwig.findings.datamodel.driver.ReportedStatus
 import org.assertj.core.api.Assertions.assertThat
@@ -15,18 +14,18 @@ class FusionExtractorTest {
 
     private val extractor = FusionExtractor(TestGeneFilterFactory.createAlwaysValid())
 
-    private val fusion = TestFindingFactory.fusionBuilder()
-        .driver(TestFindingsFactory.driverFields(ReportedStatus.REPORTED, DriverInterpretation.HIGH))
-        .geneUp("EML4")
-        .geneTranscriptUp("ENST00000318522")
-        .fusedExonUp(13)
-        .geneDown("ALK")
-        .geneTranscriptDown("ENST00000389048")
-        .fusedExonDown(20)
-        .reportedType(Fusion.FusionType.KNOWN_PAIR)
-        .domainsKept(listOf("domain 1"))
-        .domainsLost(listOf("domain 2"))
-        .build()
+    private val fusion = TestFindingsFactory.createMinimalFusion().copy(
+        driver = TestFindingsFactory.driverFields(ReportedStatus.REPORTED, DriverInterpretation.HIGH),
+        geneUp = "EML4",
+        geneTranscriptUp = "ENST00000318522",
+        fusedExonUp = 13,
+        geneDown = "ALK",
+        geneTranscriptDown = "ENST00000389048",
+        fusedExonDown = 20,
+        reportedType = Fusion.FusionType.KNOWN_PAIR,
+        domainsKept = listOf("domain 1"),
+        domainsLost = listOf("domain 2")
+    )
 
     private val unreportedFusion = fusion.copy(driver = TestFindingsFactory.driverFields(ReportedStatus.NOT_REPORTED))
 

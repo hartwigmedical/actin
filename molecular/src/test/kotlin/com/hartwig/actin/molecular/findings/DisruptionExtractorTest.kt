@@ -7,7 +7,6 @@ import com.hartwig.actin.datamodel.molecular.driver.RegionType
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
 import com.hartwig.findings.datamodel.Breakend
 import com.hartwig.findings.datamodel.Disruption
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.driver.ReportedStatus
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatIllegalStateException
@@ -17,25 +16,25 @@ class DisruptionExtractorTest {
 
     private val extractor = DisruptionExtractor(TestGeneFilterFactory.createAlwaysValid())
 
-    private val breakend = TestFindingFactory.breakendBuilder()
-        .svId(1)
-        .disruptive(true)
-        .regionType(Breakend.TranscriptRegionType.EXONIC)
-        .codingType(Breakend.TranscriptCodingType.CODING)
-        .junctionCopyNumber(0.2)
-        .build()
+    private val breakend = TestFindingsFactory.createMinimalBreakend().copy(
+        svId = 1,
+        disruptive = true,
+        regionType = Breakend.TranscriptRegionType.EXONIC,
+        codingType = Breakend.TranscriptCodingType.CODING,
+        junctionCopyNumber = 0.2
+    )
 
-    private val disruption = TestFindingFactory.disruptionBuilder()
-        .driver(TestFindingsFactory.driverFields(ReportedStatus.REPORTED))
-        .gene("gene 1")
-        .isCanonical(true)
-        .type(Disruption.Type.DISRUPTION)
-        .breakendType(Disruption.BreakendType.DUP)
-        .undisruptedCopyNumber(1.6)
-        .clusterId(5)
-        .breakendUp(breakend)
-        .breakendDown(null)
-        .build()
+    private val disruption = TestFindingsFactory.createMinimalDisruption().copy(
+        driver = TestFindingsFactory.driverFields(ReportedStatus.REPORTED),
+        gene = "gene 1",
+        isCanonical = true,
+        type = Disruption.Type.DISRUPTION,
+        breakendType = Disruption.BreakendType.DUP,
+        undisruptedCopyNumber = 1.6,
+        clusterId = 5,
+        breakendUp = breakend,
+        breakendDown = null
+    )
 
     private val unreportedDisruption = disruption.copy(driver = TestFindingsFactory.driverFields(ReportedStatus.NOT_REPORTED))
 

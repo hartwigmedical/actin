@@ -2,7 +2,7 @@ package com.hartwig.actin.molecular.findings
 
 import com.hartwig.actin.datamodel.molecular.driver.DriverLikelihood
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
-import com.hartwig.findings.datamodel.TestFindingFactory
+import com.hartwig.findings.datamodel.Disruption
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatIllegalStateException
 import org.junit.jupiter.api.Test
@@ -11,7 +11,9 @@ class HomozygousDisruptionExtractorTest {
 
     private val extractor = HomozygousDisruptionExtractor(TestGeneFilterFactory.createAlwaysValid())
 
-    private val homozygousDisruption = TestFindingFactory.homozygousDisruptionBuilder().gene("gene 1").build()
+    private val disruption = TestFindingsFactory.createMinimalDisruption().copy(gene = "gene 1")
+
+    private val homozygousDisruption = disruption.copy(type = Disruption.Type.HOM_DEL_DISRUPTION)
 
     @Test
     fun `Should extract homozygous disruptions`() {
@@ -24,7 +26,6 @@ class HomozygousDisruptionExtractorTest {
 
     @Test
     fun `Should not extract disruptions that are not homozygous`() {
-        val disruption = TestFindingFactory.disruptionBuilder().gene("gene 1").build()
         assertThat(extractor.extract(listOf(disruption))).isEmpty()
     }
 

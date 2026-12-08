@@ -13,7 +13,12 @@ import org.junit.jupiter.api.Test
 
 class PharmacoExtractionTest {
 
-    private val genotype = TestFindingFactory.pharmacoGenotypeBuilder().gene("DPYD").allele("*1").alleleCount(1).function("Normal Function").build()
+    private val genotype = TestFindingsFactory.createMinimalPharmacoGenotype().copy(
+        gene = "DPYD",
+        allele = "*1",
+        alleleCount = 1,
+        function = "Normal Function"
+    )
 
     @Test
     fun `Should extract pharmaco`() {
@@ -45,8 +50,7 @@ class PharmacoExtractionTest {
     }
 
     private fun extract(genotypes: List<PharmacoGenotype>) = PharmacoExtraction.extract(
-        TestFindingsFactory.minimalFindingRecordBuilder()
-            .pharmacoGenotypes(TestFindingFactory.buildFindingsList(FindingStatus.Status.OK, genotypes))
-            .build()
+        TestFindingsFactory.createMinimalFindingRecord()
+            .copy(pharmacoGenotypes = TestFindingFactory.buildFindingsList(FindingStatus.Status.OK, genotypes))
     )
 }

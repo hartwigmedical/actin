@@ -6,7 +6,6 @@ import com.hartwig.actin.datamodel.molecular.driver.VariantEffect
 import com.hartwig.actin.datamodel.molecular.driver.VariantType
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
 import com.hartwig.findings.datamodel.SmallVariant
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import com.hartwig.findings.datamodel.driver.ReportedStatus
 import org.assertj.core.api.Assertions.assertThat
@@ -20,36 +19,36 @@ class VariantExtractorTest {
 
     private val extractor = VariantExtractor(TestGeneFilterFactory.createAlwaysValid())
 
-    private val canonicalImpact = TestFindingFactory.transcriptImpactBuilder()
-        .transcript(CANONICAL_TRANSCRIPT)
-        .hgvsCodingImpact("c.1799T>A")
-        .hgvsProteinImpact("p.Val600Glu")
-        .affectedCodon(600)
-        .affectedExon(15)
-        .inSpliceRegion(false)
-        .effects(sortedSetOf(SmallVariant.VariantEffect.MISSENSE))
-        .codingEffect(SmallVariant.CodingEffect.MISSENSE)
-        .reported(true)
-        .build()
+    private val canonicalImpact = TestFindingsFactory.createMinimalTranscriptImpact().copy(
+        transcript = CANONICAL_TRANSCRIPT,
+        hgvsCodingImpact = "c.1799T>A",
+        hgvsProteinImpact = "p.Val600Glu",
+        affectedCodon = 600,
+        affectedExon = 15,
+        inSpliceRegion = false,
+        effects = sortedSetOf(SmallVariant.VariantEffect.MISSENSE),
+        codingEffect = SmallVariant.CodingEffect.MISSENSE,
+        reported = true
+    )
 
-    private val reportedVariant = TestFindingFactory.smallVariantBuilder()
-        .driver(TestFindingsFactory.driverFields(ReportedStatus.REPORTED, DriverInterpretation.HIGH))
-        .gene("BRAF")
-        .chromosome("7")
-        .position(140453136)
-        .ref("A")
-        .alt("T")
-        .type(SmallVariant.VariantType.SNP)
-        .isCanonical(true)
-        .transcriptImpact(canonicalImpact)
-        .hotspot(SmallVariant.HotspotType.HOTSPOT)
-        .variantCopyNumber(1.23456)
-        .adjustedCopyNumber(2.34567)
-        .adjustedVAF(0.45)
-        .biallelic(true)
-        .subclonalLikelihood(0.1234)
-        .localPhaseSets(listOf(1))
-        .build()
+    private val reportedVariant = TestFindingsFactory.createMinimalSmallVariant().copy(
+        driver = TestFindingsFactory.driverFields(ReportedStatus.REPORTED, DriverInterpretation.HIGH),
+        gene = "BRAF",
+        chromosome = "7",
+        position = 140453136,
+        ref = "A",
+        alt = "T",
+        type = SmallVariant.VariantType.SNP,
+        isCanonical = true,
+        transcriptImpact = canonicalImpact,
+        hotspot = SmallVariant.HotspotType.HOTSPOT,
+        variantCopyNumber = 1.23456,
+        adjustedCopyNumber = 2.34567,
+        adjustedVAF = 0.45,
+        biallelic = true,
+        subclonalLikelihood = 0.1234,
+        localPhaseSets = listOf(1)
+    )
 
     private val nonCanonicalEntry = reportedVariant.copy(
         isCanonical = false,

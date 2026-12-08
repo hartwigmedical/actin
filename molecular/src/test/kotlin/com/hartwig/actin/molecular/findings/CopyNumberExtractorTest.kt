@@ -5,7 +5,6 @@ import com.hartwig.actin.datamodel.molecular.driver.DriverLikelihood
 import com.hartwig.actin.datamodel.molecular.driver.TranscriptCopyNumberImpact
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
 import com.hartwig.findings.datamodel.GainDeletion
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import com.hartwig.findings.datamodel.driver.ReportedStatus
 import org.assertj.core.api.Assertions.assertThat
@@ -16,16 +15,16 @@ class CopyNumberExtractorTest {
 
     private val extractor = CopyNumberExtractor(TestGeneFilterFactory.createAlwaysValid())
 
-    private val canonicalGain = TestFindingFactory.gainDeletionBuilder()
-        .driver(TestFindingsFactory.driverFields(ReportedStatus.REPORTED))
-        .gene("ERBB2")
-        .transcript("ENST00000269571")
-        .isCanonical(true)
-        .somaticType(GainDeletion.Type.GAIN)
-        .geneExtent(GainDeletion.GeneExtent.FULL_GENE)
-        .tumorMinCopyNumber(10.4)
-        .tumorMaxCopyNumber(12.6)
-        .build()
+    private val canonicalGain = TestFindingsFactory.createMinimalGainDeletion().copy(
+        driver = TestFindingsFactory.driverFields(ReportedStatus.REPORTED),
+        gene = "ERBB2",
+        transcript = "ENST00000269571",
+        isCanonical = true,
+        somaticType = GainDeletion.Type.GAIN,
+        geneExtent = GainDeletion.GeneExtent.FULL_GENE,
+        tumorMinCopyNumber = 10.4,
+        tumorMaxCopyNumber = 12.6
+    )
 
     private val nonCanonicalGain = canonicalGain.copy(transcript = "ENST00000584601", isCanonical = false, tumorMinCopyNumber = 8.2)
 

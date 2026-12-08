@@ -2,19 +2,17 @@ package com.hartwig.actin.molecular.findings
 
 import com.hartwig.findings.datamodel.GainDeletion
 import com.hartwig.findings.datamodel.SmallVariant
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.Virus
-import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatIllegalStateException
 import org.junit.jupiter.api.Test
 
 class DriverEventFactoryTest {
 
-    private val impact = TestFindingFactory.transcriptImpactBuilder().codingEffect(SmallVariant.CodingEffect.MISSENSE).build()
-    private val variant = TestFindingFactory.smallVariantBuilder().gene("BRAF").transcriptImpact(impact).build()
-    private val gainDeletion = TestFindingFactory.gainDeletionBuilder().gene("PTEN").build()
-    private val virus = TestFindingFactory.virusBuilder(true, DriverInterpretation.HIGH).name("Human papillomavirus type 16").build()
+    private val impact = TestFindingsFactory.createMinimalTranscriptImpact().copy(codingEffect = SmallVariant.CodingEffect.MISSENSE)
+    private val variant = TestFindingsFactory.createMinimalSmallVariant().copy(gene = "BRAF", transcriptImpact = impact)
+    private val gainDeletion = TestFindingsFactory.createMinimalGainDeletion().copy(gene = "PTEN")
+    private val virus = TestFindingsFactory.createMinimalVirus().copy(name = "Human papillomavirus type 16")
 
     @Test
     fun `Should generate event for variant with protein impact`() {
@@ -75,14 +73,14 @@ class DriverEventFactoryTest {
 
     @Test
     fun `Should generate events for disruptions`() {
-        val disruption = TestFindingFactory.disruptionBuilder().gene("PTEN").build()
+        val disruption = TestFindingsFactory.createMinimalDisruption().copy(gene = "PTEN")
         assertThat(DriverEventFactory.disruptionEvent(disruption)).isEqualTo("PTEN disruption")
         assertThat(DriverEventFactory.homozygousDisruptionEvent(disruption)).isEqualTo("PTEN hom disruption")
     }
 
     @Test
     fun `Should generate event for fusion`() {
-        val fusion = TestFindingFactory.fusionBuilder().geneUp("EML4").fusedExonUp(13).geneDown("ALK").fusedExonDown(20).build()
+        val fusion = TestFindingsFactory.createMinimalFusion().copy(geneUp = "EML4", fusedExonUp = 13, geneDown = "ALK", fusedExonDown = 20)
         assertThat(DriverEventFactory.fusionEvent(fusion)).isEqualTo("EML4(exon13)::ALK(exon20) fusion")
     }
 
@@ -107,7 +105,7 @@ class DriverEventFactoryTest {
 
     @Test
     fun `Should generate event for HLA allele`() {
-        val allele = TestFindingFactory.hlaAlleleBuilder().geneSymbol("A").alleleGroup("01").hlaProtein("01").build()
+        val allele = TestFindingsFactory.createMinimalHlaAllele().copy(geneSymbol = "A", alleleGroup = "01", hlaProtein = "01")
         assertThat(DriverEventFactory.immunologyEvent(allele)).isEqualTo("HLA-A*01:01")
     }
 }

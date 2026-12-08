@@ -8,7 +8,6 @@ import com.hartwig.actin.datamodel.molecular.driver.TestTranscriptCopyNumberImpa
 import com.hartwig.actin.datamodel.molecular.driver.TestVariantFactory
 import com.hartwig.actin.datamodel.molecular.driver.TestVirusFactory
 import com.hartwig.actin.molecular.filter.TestGeneFilterFactory
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import com.hartwig.findings.datamodel.driver.ReportedStatus
 import org.assertj.core.api.Assertions.assertThat
@@ -18,9 +17,11 @@ class DriverExtractorTest {
 
     private val extractor = DriverExtractor.create(TestGeneFilterFactory.createAlwaysValid())
 
+    private val fusion = TestFindingsFactory.createMinimalFusion()
+
     @Test
     fun `Should extract from minimal test data`() {
-        val drivers = extractor.extract(TestFindingsFactory.minimalFindingRecord())
+        val drivers = extractor.extract(TestFindingsFactory.createMinimalFindingRecord())
         assertThat(drivers.variants).hasSize(1)
         assertThat(drivers.copyNumbers).hasSize(1)
         assertThat(drivers.homozygousDisruptions).isEmpty()
@@ -32,14 +33,14 @@ class DriverExtractorTest {
     @Test
     fun `Should consider reported and candidate drivers reportable`() {
         listOf(ReportedStatus.REPORTED, ReportedStatus.CANDIDATE).forEach { status ->
-            assertThat(isReportable(TestFindingFactory.fusionBuilder().driver(TestFindingsFactory.driverFields(status)).build())).isTrue
+            assertThat(isReportable(fusion.copy(driver = TestFindingsFactory.driverFields(status)))).isTrue
         }
     }
 
     @Test
     fun `Should not consider unreported drivers reportable`() {
         listOf(ReportedStatus.NOT_REPORTED, ReportedStatus.NON_DRIVER_GENE).forEach { status ->
-            assertThat(isReportable(TestFindingFactory.fusionBuilder().driver(TestFindingsFactory.driverFields(status)).build())).isFalse
+            assertThat(isReportable(fusion.copy(driver = TestFindingsFactory.driverFields(status)))).isFalse
         }
     }
 

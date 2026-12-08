@@ -2,7 +2,6 @@ package com.hartwig.actin.molecular.findings
 
 import com.hartwig.actin.datamodel.molecular.driver.DriverLikelihood
 import com.hartwig.actin.datamodel.molecular.driver.VirusType
-import com.hartwig.findings.datamodel.TestFindingFactory
 import com.hartwig.findings.datamodel.Virus
 import com.hartwig.findings.datamodel.driver.DriverInterpretation
 import com.hartwig.findings.datamodel.driver.ReportedStatus
@@ -13,12 +12,13 @@ class VirusExtractorTest {
 
     private val extractor = VirusExtractor()
 
-    private val virus = TestFindingFactory.virusBuilder(true, DriverInterpretation.HIGH)
-        .name("Human papillomavirus type 16")
-        .oncogenicVirus(Virus.OncogenicVirus.HPV)
-        .integrations(2)
-        .qcStatus(Virus.VirusBreakendQCStatus.NO_ABNORMALITIES)
-        .build()
+    private val virus = TestFindingsFactory.createMinimalVirus().copy(
+        driver = TestFindingsFactory.driverFields(ReportedStatus.REPORTED, DriverInterpretation.HIGH),
+        name = "Human papillomavirus type 16",
+        oncogenicVirus = Virus.OncogenicVirus.HPV,
+        integrations = 2,
+        qcStatus = Virus.VirusBreakendQCStatus.NO_ABNORMALITIES
+    )
 
     @Test
     fun `Should extract viruses`() {

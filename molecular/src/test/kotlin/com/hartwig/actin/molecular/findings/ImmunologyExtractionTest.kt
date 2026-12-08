@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test
 
 class ImmunologyExtractionTest {
 
-    private val allele = TestFindingFactory.hlaAlleleBuilder()
-        .geneSymbol("A")
-        .alleleGroup("01")
-        .hlaProtein("01")
-        .tumorCopyNumber(1.96)
-        .qcStatus(sortedSetOf(HlaAllele.QcStatus.PASS))
-        .build()
+    private val allele = TestFindingsFactory.createMinimalHlaAllele().copy(
+        geneSymbol = "A",
+        alleleGroup = "01",
+        hlaProtein = "01",
+        tumorCopyNumber = 1.96,
+        qcStatus = sortedSetOf(HlaAllele.QcStatus.PASS)
+    )
 
     @Test
     fun `Should extract HLA alleles`() {
@@ -55,6 +55,7 @@ class ImmunologyExtractionTest {
     }
 
     private fun extract(alleles: List<HlaAllele>) = ImmunologyExtraction.extract(
-        TestFindingsFactory.minimalFindingRecordBuilder().hlaAlleles(TestFindingFactory.buildFindingsList(FindingStatus.Status.OK, alleles)).build()
+        TestFindingsFactory.createMinimalFindingRecord()
+            .copy(hlaAlleles = TestFindingFactory.buildFindingsList(FindingStatus.Status.OK, alleles))
     )
 }
