@@ -63,17 +63,25 @@ class FindingsExtractor(private val geneFilter: GeneFilter) : MolecularExtractor
 
     private fun validateFindingRecord(record: FindingRecord) {
         val sequencingScope = record.metaProperties.sequencingScope
-        check(sequencingScope == SequencingScope.WHOLE_GENOME) {
-            "Sequencing scope of ${record.metaProperties.sampleId} is $sequencingScope. Only WGS is supported."
+        if (sequencingScope != SequencingScope.WHOLE_GENOME) {
+            throw IllegalStateException(
+                "Sequencing scope of ${record.metaProperties.sampleId} is $sequencingScope. Only WGS is supported."
+            )
         }
         throwIfGermlineFindingsPresent(record)
     }
 
     private fun throwIfGermlineFindingsPresent(record: FindingRecord) {
-        val message = "must be empty because ACTIN only accepts findings without germline data"
+        val germlineListsWithFindings = mapOf(
+            "germlineSmallVariants" to record.germlineSmallVariants.findings,
+            "germlineGainDeletions" to record.germlineGainDeletions.findings,
+            "germlineDisruptions" to record.germlineDisruptions.findings
+        ).filterValues { it.isNotEmpty() }.keys
 
-        check(record.germlineSmallVariants.findings.isEmpty()) { "germlineSmallVariants $message" }
-        check(record.germlineGainDeletions.findings.isEmpty()) { "germlineGainDeletions $message" }
-        check(record.germlineDisruptions.findings.isEmpty()) { "germlineDisruptions $message" }
+        if (germlineListsWithFindings.isNotEmpty()) {
+            throw IllegalStateException(
+                "${germlineListsWithFindings.joinToString()} must be empty because ACTIN only accepts findings without germline data"
+            )
+        }
     }
 }

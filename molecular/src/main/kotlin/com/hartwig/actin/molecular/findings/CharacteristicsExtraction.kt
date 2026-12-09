@@ -44,17 +44,17 @@ object CharacteristicsExtraction {
         return CupPrediction(
             cancerType = prediction.cancerType,
             likelihood = prediction.likelihood,
-            snvPairwiseClassifier = checkNotNull(prediction.snvPairwiseClassifier) { missingClassifierMessage(prediction) },
-            genomicPositionClassifier = checkNotNull(prediction.genomicPositionClassifier) { missingClassifierMessage(prediction) },
-            featureClassifier = checkNotNull(prediction.featureClassifier) { missingClassifierMessage(prediction) },
+            snvPairwiseClassifier = prediction.snvPairwiseClassifier ?: throw missingClassifierException(prediction),
+            genomicPositionClassifier = prediction.genomicPositionClassifier ?: throw missingClassifierException(prediction),
+            featureClassifier = prediction.featureClassifier ?: throw missingClassifierException(prediction),
             expressionPairWiseClassifier = prediction.expressionPairwiseClassifier,
             altSjCohortClassifier = prediction.altSjCohortClassifier,
             cuppaMode = cuppaMode
         )
     }
 
-    private fun missingClassifierMessage(prediction: FindingsPredictedTumorOrigin.Prediction): String {
-        return "CUPPA classifiers are not supposed to be missing at this point in cuppa prediction: $prediction"
+    private fun missingClassifierException(prediction: FindingsPredictedTumorOrigin.Prediction): IllegalStateException {
+        return IllegalStateException("CUPPA classifiers are not supposed to be missing at this point in cuppa prediction: $prediction")
     }
 
     private fun determineMicrosatelliteStability(microsatelliteStability: FindingsMicrosatelliteStability): MicrosatelliteStability {
