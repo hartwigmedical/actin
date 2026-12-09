@@ -5,12 +5,14 @@ import com.hartwig.actin.configuration.OVERRIDE_YAML_DESCRIPTION
 import com.hartwig.actin.util.ApplicationConfig
 import org.apache.commons.cli.CommandLine
 import org.apache.commons.cli.Options
+import org.apache.commons.cli.ParseException
 import com.hartwig.actin.utils.enableDebugLogging
 import io.github.oshai.kotlinlogging.KotlinLogging
 
 data class MolecularInterpreterConfig(
     val clinicalJson: String,
     val orangeJson: String?,
+    val findingsJson: String?,
     val serveDirectory: String,
     val removeCombinedProfilesEvidence: Boolean,
     val doidJson: String,
@@ -32,6 +34,7 @@ data class MolecularInterpreterConfig(
 
         private const val CLINICAL_JSON: String = "clinical_json"
         private const val ORANGE_JSON: String = "orange_json"
+        private const val FINDINGS_JSON: String = "findings_json"
         private const val SERVE_DIRECTORY: String = "serve_directory"
         private const val REMOVE_COMBINED_PROFILES_EVIDENCE: String = "remove_combined_profiles_evidence"
         private const val DOID_JSON: String = "doid_json"
@@ -51,6 +54,7 @@ data class MolecularInterpreterConfig(
             val options = Options()
             options.addOption(CLINICAL_JSON, true, "The clinical JSON of the patient for which a sample is analyzed")
             options.addOption(ORANGE_JSON, true, "(Optional) path of the ORANGE json to be interpreted")
+            options.addOption(FINDINGS_JSON, true, "(Optional) path of the findings json to be interpreted, instead of an ORANGE json")
             options.addOption(SERVE_DIRECTORY, true, "Path towards the SERVE directory containing known and actionable events")
             options.addOption(REMOVE_COMBINED_PROFILES_EVIDENCE, false, "If set, the combined profiles for the efficacy evidence from the SERVE database are filtered out")
             options.addOption(DOID_JSON, true, "Path to JSON file containing the full DOID tree.")
@@ -82,9 +86,14 @@ data class MolecularInterpreterConfig(
                 enableDebugLogging()
             }
 
+            if (cmd.hasOption(ORANGE_JSON) && cmd.hasOption(FINDINGS_JSON)) {
+                throw ParseException("Provide either '$ORANGE_JSON' or '$FINDINGS_JSON', not both")
+            }
+
             return MolecularInterpreterConfig(
                 clinicalJson = ApplicationConfig.nonOptionalFile(cmd, CLINICAL_JSON),
                 orangeJson = ApplicationConfig.optionalFile(cmd, ORANGE_JSON),
+                findingsJson = ApplicationConfig.optionalFile(cmd, FINDINGS_JSON),
                 serveDirectory = ApplicationConfig.nonOptionalDir(cmd, SERVE_DIRECTORY),
                 removeCombinedProfilesEvidence = cmd.hasOption(REMOVE_COMBINED_PROFILES_EVIDENCE),
                 doidJson = ApplicationConfig.nonOptionalFile(cmd, DOID_JSON),

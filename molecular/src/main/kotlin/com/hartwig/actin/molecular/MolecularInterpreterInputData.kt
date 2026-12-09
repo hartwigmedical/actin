@@ -17,6 +17,8 @@ import com.hartwig.actin.molecular.panel.PaveVariantDecomposition
 import com.hartwig.actin.molecular.panel.VariantDecompositionTable
 import com.hartwig.actin.tools.ensemblcache.EnsemblDataCache
 import com.hartwig.actin.tools.ensemblcache.EnsemblDataLoader
+import com.hartwig.findings.datamodel.FindingRecord
+import com.hartwig.findings.datamodel.FindingsJson
 import com.hartwig.hmftools.common.fusion.KnownFusionCache
 import com.hartwig.hmftools.datamodel.OrangeJson
 import com.hartwig.hmftools.datamodel.orange.OrangeRecord
@@ -33,6 +35,7 @@ import java.nio.file.Path
 data class MolecularInterpreterInputData(
     val clinical: ClinicalRecord,
     val orange: OrangeRecord? = null,
+    val findings: FindingRecord? = null,
     val serveDatabase: ServeDatabase,
     val doidEntry: DoidEntry,
     val ensemblDataCache: EnsemblDataCache,
@@ -61,6 +64,16 @@ object InputDataLoader {
                     if (config.orangeJson != null) {
                         logger.info { "Reading ORANGE json from ${config.orangeJson}" }
                         OrangeJson.getInstance().read(config.orangeJson)
+                    } else {
+                        null
+                    }
+                }
+            }
+            val findings = async {
+                withContext(Dispatchers.IO) {
+                    if (config.findingsJson != null) {
+                        logger.info { "Reading findings json from ${config.findingsJson}" }
+                        FindingsJson().read(Path.of(config.findingsJson))
                     } else {
                         null
                     }
@@ -142,6 +155,7 @@ object InputDataLoader {
             MolecularInterpreterInputData(
                 clinical = clinical.await(),
                 orange = orange.await(),
+                findings = findings.await(),
                 serveDatabase = deferredServeDatabase.await(),
                 doidEntry = deferredDoidEntry.await(),
                 ensemblDataCache = deferredEnsemblDataCache.await(),
