@@ -30,7 +30,7 @@ class ReportLabels(private val properties: Properties) {
 
     inner class Footer {
         fun researchDisclaimer() = get("footer.research.disclaimer")
-        fun ctgovDisclaimer(date: String) = format("footer.ctgov.disclaimer", date)
+        fun ctgovDisclaimer(date: String) = formatOptional("footer.ctgov.disclaimer", date)
         fun attributions() = get("footer.attributions")
     }
 
@@ -235,6 +235,8 @@ class ReportLabels(private val properties: Properties) {
 
     private fun get(key: String): String = properties.getProperty(key) ?: error("Missing label: $key")
     private fun format(key: String, vararg args: Any): String = MessageFormat.format(get(key), *args)
+    private fun formatOptional(key: String, vararg args: Any): String? =
+        properties.getProperty(key)?.let {MessageFormat.format(it, *args)}
 
     companion object {
         private const val DEFAULT_LABELS_RESOURCE = "/labels/research_use_only.properties"

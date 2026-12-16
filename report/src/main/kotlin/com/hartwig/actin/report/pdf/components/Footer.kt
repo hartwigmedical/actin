@@ -42,27 +42,26 @@ class Footer(private val reportDate: LocalDate, private val labels: ReportLabels
         private val reportDate: LocalDate,
         private val labels: ReportLabels
     ) {
-
         fun renderFooter(document: PdfDocument, totalPageCount: Int) {
             val canvas = Canvas(template, document)
 
             val pageNumberParagraph = Paragraph().add("$pageNumber/$totalPageCount").addStyle(Styles.pageNumberStyle())
             canvas.showTextAligned(pageNumberParagraph, 0f, 0f, TextAlignment.LEFT)
 
-            val researchDisclaimerParagraph = Paragraph(labels.footer.researchDisclaimer())
-                .setMaxWidth(FOOTER_PARAGRAPH_WIDTH)
-                .addStyle(Styles.disclaimerStyle())
-            canvas.showTextAligned(researchDisclaimerParagraph, FOOTER_PARAGRAPH_X, 20f, TextAlignment.LEFT)
+            val researchDisclaimerParagraph = disclaimerParagraph(labels.footer.researchDisclaimer())
+            val ctgovDisclaimerParagraph = labels.footer.ctgovDisclaimer(Formats.date(reportDate))?.let(::disclaimerParagraph)
+            val attributionsParagraph = disclaimerParagraph(labels.footer.attributions())
+            val offsets = listOfNotNull(20f.takeIf {ctgovDisclaimerParagraph != null}, 7f, 0f)
 
-            val ctgovDisclaimerParagraph = Paragraph(labels.footer.ctgovDisclaimer(Formats.date(reportDate)))
-                .setMaxWidth(FOOTER_PARAGRAPH_WIDTH)
-                .addStyle(Styles.disclaimerStyle())
-            canvas.showTextAligned(ctgovDisclaimerParagraph, FOOTER_PARAGRAPH_X, 7f, TextAlignment.LEFT)
+            listOfNotNull(researchDisclaimerParagraph, ctgovDisclaimerParagraph, attributionsParagraph)
+                .zip(offsets)
+                .forEach { (paragraph, offset) -> canvas.footerParagraph(paragraph, offset) }
+       }
 
-            val attributionsParagraph = Paragraph(labels.footer.attributions())
-                .setMaxWidth(FOOTER_PARAGRAPH_WIDTH)
-                .addStyle(Styles.disclaimerStyle())
-            canvas.showTextAligned(attributionsParagraph, FOOTER_PARAGRAPH_X, 0f, TextAlignment.LEFT)
-        }
+        private fun disclaimerParagraph(text: String) =
+            Paragraph(text).setMaxWidth(FOOTER_PARAGRAPH_WIDTH).addStyle(Styles.disclaimerStyle())
+
+        private fun Canvas.footerParagraph(paragraph: Paragraph, offset: Float) =
+            showTextAligned(paragraph, FOOTER_PARAGRAPH_X, offset, TextAlignment.LEFT)
     }
 }
