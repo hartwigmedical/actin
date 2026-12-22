@@ -117,6 +117,7 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
                 LabMeasurement.CORRECTED_CALCIUM,
                 LabUnit.MILLIGRAMS_PER_DECILITER
             ),
+            EligibilityRule.HAS_MAGNESIUM_MMOL_PER_L_OF_AT_LEAST_X to hasSufficientLabValueCreator(LabMeasurement.MAGNESIUM),
             EligibilityRule.HAS_MAGNESIUM_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(
                 LabMeasurement.MAGNESIUM
             ),
