@@ -1,0 +1,1702 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.1.27",
+  "metaProperties": {
+    "sequencingScope": "WHOLE_GENOME",
+    "pipelineVersion": "6.1",
+    "refGenomeVersion": "V37",
+    "sampleId": "COLO829v012T",
+    "samplingDate": "2025-05-07",
+    "hasNormalSample": true,
+    "hasRnaSample": false
+  },
+  "qc": {
+    "isPass": true,
+    "warnings": [],
+    "errors": [],
+    "germlineAberrations": [
+      "NONE"
+    ],
+    "amberMeanDepth": 113,
+    "contamination": 0.0,
+    "totalCopyNumberSegments": 280,
+    "unsupportedCopyNumberSegments": 0,
+    "deletedGenes": 4,
+    "visualisationFile": null
+  },
+  "purityPloidyFit": {
+    "fittedPurityMethod": "NORMAL",
+    "purity": 0.99,
+    "minPurity": 0.97,
+    "maxPurity": 1.0,
+    "ploidy": 3.0,
+    "minPloidy": 2.96,
+    "maxPloidy": 3.05,
+    "wholeGenomeDuplication": false,
+    "lohFraction": 0.0,
+    "purpleInputPlot": {
+      "fileName": "COLO829v012T.input.png"
+    },
+    "purpleCircosPlot": {
+      "fileName": "COLO829v012T.circos.png"
+    },
+    "purpleClonalityPlot": {
+      "fileName": "COLO829v012T.somatic.clonality.png"
+    },
+    "purpleCopyNumberPlot": {
+      "fileName": "COLO829v012T.copynumber.png"
+    },
+    "purpleVariantCopyNumberPlot": {
+      "fileName": "COLO829v012T.somatic.png"
+    },
+    "purplePurityRangePlot": {
+      "fileName": "COLO829v012T.purity.range.png"
+    },
+    "purpleRainfallPlot": {
+      "fileName": "COLO829v012T.somatic.rainfall.png"
+    }
+  },
+  "somaticSmallVariants": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC BRAF(ENST00000288602) 7:140453136 A T]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "type": "SNP",
+        "gene": "BRAF",
+        "chromosome": "7",
+        "position": 140453136,
+        "ref": "A",
+        "alt": "T",
+        "driverRole": "ONCOGENIC",
+        "transcriptImpact": {
+          "transcript": "ENST00000288602",
+          "hgvsCodingImpact": "c.1799T\u003eA",
+          "hgvsProteinImpact": "p.Val600Glu",
+          "affectedCodon": 600,
+          "affectedExon": 15,
+          "inSpliceRegion": false,
+          "effects": [
+            "MISSENSE"
+          ],
+          "codingEffect": "MISSENSE",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "MISSENSE",
+        "hotspot": "HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 237,
+          "alleleReadCount": 147
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 6.04,
+        "adjustedVAF": 0.6223,
+        "minorAlleleCopyNumber": 2.02,
+        "variantCopyNumber": 3.76,
+        "biallelic": false,
+        "biallelicLikelihood": 0.0196,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC CDKN2A(ENST00000498124) 9:21971153 CCG C]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "type": "INDEL",
+        "gene": "CDKN2A",
+        "chromosome": "9",
+        "position": 21971153,
+        "ref": "CCG",
+        "alt": "C",
+        "driverRole": "TUMOR_SUPPRESSOR",
+        "transcriptImpact": {
+          "transcript": "ENST00000498124",
+          "hgvsCodingImpact": "c.203_204delCG",
+          "hgvsProteinImpact": "p.Ala68fs",
+          "affectedCodon": 69,
+          "affectedExon": 2,
+          "inSpliceRegion": false,
+          "effects": [
+            "FRAMESHIFT"
+          ],
+          "codingEffect": "NONSENSE_OR_FRAMESHIFT",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "NONSENSE_OR_FRAMESHIFT",
+        "hotspot": "NEAR_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 96,
+          "alleleReadCount": 96
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 1.98,
+        "adjustedVAF": 1.0102,
+        "minorAlleleCopyNumber": 0.0,
+        "variantCopyNumber": 2.0,
+        "biallelic": true,
+        "biallelicLikelihood": 0.9989,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC CDKN2A(ENST00000579755) 9:21971153 CCG C]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "type": "INDEL",
+        "gene": "CDKN2A",
+        "chromosome": "9",
+        "position": 21971153,
+        "ref": "CCG",
+        "alt": "C",
+        "driverRole": "TUMOR_SUPPRESSOR",
+        "transcriptImpact": {
+          "transcript": "ENST00000579755",
+          "hgvsCodingImpact": "c.246_247delCG",
+          "hgvsProteinImpact": "p.Gly83fs",
+          "affectedCodon": null,
+          "affectedExon": null,
+          "inSpliceRegion": false,
+          "effects": [
+            "FRAMESHIFT"
+          ],
+          "codingEffect": "NONSENSE_OR_FRAMESHIFT",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": false,
+        "worstCodingEffect": "NONSENSE_OR_FRAMESHIFT",
+        "hotspot": "NEAR_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 96,
+          "alleleReadCount": 96
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 1.98,
+        "adjustedVAF": 1.0102,
+        "minorAlleleCopyNumber": 0.0,
+        "variantCopyNumber": 2.0,
+        "biallelic": true,
+        "biallelicLikelihood": 0.9989,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC GRIN2A(ENST00000396573) 16:10274190 C A]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.1424
+        },
+        "type": "SNP",
+        "gene": "GRIN2A",
+        "chromosome": "16",
+        "position": 10274190,
+        "ref": "C",
+        "alt": "A",
+        "driverRole": "TUMOR_SUPPRESSOR",
+        "transcriptImpact": {
+          "transcript": "ENST00000396573",
+          "hgvsCodingImpact": "c.79G\u003eT",
+          "hgvsProteinImpact": "p.Ala27Ser",
+          "affectedCodon": 27,
+          "affectedExon": 3,
+          "inSpliceRegion": false,
+          "effects": [
+            "MISSENSE"
+          ],
+          "codingEffect": "MISSENSE",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "MISSENSE",
+        "hotspot": "NON_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 121,
+          "alleleReadCount": 9
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 3.07,
+        "adjustedVAF": 0.0749,
+        "minorAlleleCopyNumber": 1.06,
+        "variantCopyNumber": 0.23,
+        "biallelic": false,
+        "biallelicLikelihood": 0.0196,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 1.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC HDAC2(ENST00000519065) 6:114264668 G A]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "MEDIUM",
+          "driverLikelihood": 0.3312
+        },
+        "type": "SNP",
+        "gene": "HDAC2",
+        "chromosome": "6",
+        "position": 114264668,
+        "ref": "G",
+        "alt": "A",
+        "driverRole": "TUMOR_SUPPRESSOR",
+        "transcriptImpact": {
+          "transcript": "ENST00000519065",
+          "hgvsCodingImpact": "c.1225C\u003eT",
+          "hgvsProteinImpact": "p.Arg409*",
+          "affectedCodon": 409,
+          "affectedExon": 12,
+          "inSpliceRegion": true,
+          "effects": [
+            "STOP_GAINED"
+          ],
+          "codingEffect": "NONSENSE_OR_FRAMESHIFT",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "NONSENSE_OR_FRAMESHIFT",
+        "hotspot": "NON_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 94,
+          "alleleReadCount": 42
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 2.24,
+        "adjustedVAF": 0.4508,
+        "minorAlleleCopyNumber": 0.982,
+        "variantCopyNumber": 1.01,
+        "biallelic": false,
+        "biallelicLikelihood": 0.0197,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC SF3B1(ENST00000335508) 2:198266779 G A]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.1407
+        },
+        "type": "SNP",
+        "gene": "SF3B1",
+        "chromosome": "2",
+        "position": 198266779,
+        "ref": "G",
+        "alt": "A",
+        "driverRole": "ONCOGENIC",
+        "transcriptImpact": {
+          "transcript": "ENST00000335508",
+          "hgvsCodingImpact": "c.2153C\u003eT",
+          "hgvsProteinImpact": "p.Pro718Leu",
+          "affectedCodon": 718,
+          "affectedExon": 15,
+          "inSpliceRegion": false,
+          "effects": [
+            "MISSENSE"
+          ],
+          "codingEffect": "MISSENSE",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "MISSENSE",
+        "hotspot": "NON_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 115,
+          "alleleReadCount": 74
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 3.0,
+        "adjustedVAF": 0.6478,
+        "minorAlleleCopyNumber": 0.995,
+        "variantCopyNumber": 1.94,
+        "biallelic": false,
+        "biallelicLikelihood": 0.0226,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [
+          2232
+        ],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC TERT(ENST00000310581) 5:1295228 GG AA]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "type": "MNP",
+        "gene": "TERT",
+        "chromosome": "5",
+        "position": 1295228,
+        "ref": "GG",
+        "alt": "AA",
+        "driverRole": "ONCOGENIC",
+        "transcriptImpact": {
+          "transcript": "ENST00000310581",
+          "hgvsCodingImpact": "c.-125_-124delCCinsTT",
+          "hgvsProteinImpact": "",
+          "affectedCodon": null,
+          "affectedExon": null,
+          "inSpliceRegion": false,
+          "effects": [
+            "UPSTREAM_GENE"
+          ],
+          "codingEffect": "NONE",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "NONE",
+        "hotspot": "HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 73,
+          "alleleReadCount": 62
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 1.98,
+        "adjustedVAF": 0.858,
+        "minorAlleleCopyNumber": 0.0,
+        "variantCopyNumber": 1.7,
+        "biallelic": true,
+        "biallelicLikelihood": 0.9118,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 5,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [
+          5349
+        ],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      },
+      {
+        "driver": {
+          "findingKey": "smallVariant[SOMATIC TP63(ENST00000264731) 3:189604330 G T]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "type": "SNP",
+        "gene": "TP63",
+        "chromosome": "3",
+        "position": 189604330,
+        "ref": "G",
+        "alt": "T",
+        "driverRole": "TUMOR_SUPPRESSOR",
+        "transcriptImpact": {
+          "transcript": "ENST00000264731",
+          "hgvsCodingImpact": "c.1497G\u003eT",
+          "hgvsProteinImpact": "p.Met499Ile",
+          "affectedCodon": 499,
+          "affectedExon": 11,
+          "inSpliceRegion": false,
+          "effects": [
+            "MISSENSE"
+          ],
+          "codingEffect": "MISSENSE",
+          "reported": true
+        },
+        "otherImpact": null,
+        "isCanonical": true,
+        "worstCodingEffect": "MISSENSE",
+        "hotspot": "NON_HOTSPOT",
+        "allelicDepth": {
+          "totalReadCount": 150,
+          "alleleReadCount": 81
+        },
+        "rnaDepth": null,
+        "adjustedCopyNumber": 4.03,
+        "adjustedVAF": 0.5427,
+        "minorAlleleCopyNumber": 1.99,
+        "variantCopyNumber": 2.19,
+        "biallelic": false,
+        "biallelicLikelihood": 0.0196,
+        "genotypeStatus": "HOM_REF",
+        "repeatCount": 0,
+        "subclonalLikelihood": 0.0,
+        "somaticLikelihood": null,
+        "localPhaseSets": [
+          3736
+        ],
+        "clinvarPathogenicity": null,
+        "gnomadFrequency": null,
+        "visualisationFile": null
+      }
+    ],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "germlineSmallVariants": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "somaticGainDeletions": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "driver": {
+          "findingKey": "gainDeletion[SOMATIC PTEN(ENST00000371953)]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "gene": "PTEN",
+        "chromosome": "10",
+        "chromosomeBand": "q23.31",
+        "transcript": "ENST00000371953",
+        "isCanonical": true,
+        "somaticType": "HOM_DEL",
+        "germlineType": null,
+        "geneExtent": "PARTIAL_GENE",
+        "exonRange": null,
+        "tumorMinCopyNumber": 0.0,
+        "tumorMaxCopyNumber": 2.0243,
+        "tumorRelativeCopyNumber": NaN,
+        "tumorMinMinorAlleleCopyNumber": NaN,
+        "chromosomeArmCopyNumber": 2.0069702185988723,
+        "germlineMinCopyNumber": null,
+        "tpm": null,
+        "tpmPercentile": null,
+        "tpmFoldChange": null,
+        "visualisationFile": null
+      }
+    ],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "germlineGainDeletions": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "somaticDisruptions": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "driver": {
+          "findingKey": "disruption[SOMATIC PTEN(ENST00000371953) 264]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "type": "DISRUPTION",
+        "chromosome": "10",
+        "chromosomeBand": "q23.31",
+        "gene": "PTEN",
+        "transcript": "ENST00000371953",
+        "isCanonical": true,
+        "breakendType": "DEL",
+        "disruptedCopyNumber": 2.01655,
+        "undisruptedCopyNumber": 0.0,
+        "clusterId": 106,
+        "breakendUp": {
+          "id": 297,
+          "svId": 264,
+          "geneOrientation": "UPSTREAM",
+          "disruptive": true,
+          "regionType": "INTRONIC",
+          "codingType": "CODING",
+          "nextSpliceExonRank": 5,
+          "orientation": 1,
+          "exonUp": 5,
+          "exonDown": 6,
+          "junctionCopyNumber": 2.01655
+        },
+        "breakendDown": {
+          "id": 300,
+          "svId": 264,
+          "geneOrientation": "DOWNSTREAM",
+          "disruptive": true,
+          "regionType": "INTRONIC",
+          "codingType": "CODING",
+          "nextSpliceExonRank": 7,
+          "orientation": -1,
+          "exonUp": 6,
+          "exonDown": 7,
+          "junctionCopyNumber": 2.01655
+        },
+        "visualisationFile": null
+      }
+    ],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "germlineDisruptions": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "fusions": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "viruses": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null,
+    "deletionPurityThreshold": null
+  },
+  "chromosomeArmCopyNumbers": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[10P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "10",
+        "arm": "P",
+        "type": "LOSS",
+        "copyNumber": 2.149162243617859,
+        "relativeCopyNumber": 0.7163874145392862
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[10Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "10",
+        "arm": "Q",
+        "type": "LOSS",
+        "copyNumber": 2.0069702185988723,
+        "relativeCopyNumber": 0.6689900728662908
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[15P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "REPORTED",
+          "driverInterpretation": "HIGH",
+          "driverLikelihood": 1.0
+        },
+        "chromosome": "15",
+        "arm": "P",
+        "type": "GAIN",
+        "copyNumber": 7.256599607751352,
+        "relativeCopyNumber": 2.4188665359171173
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[16Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "16",
+        "arm": "Q",
+        "type": "LOSS",
+        "copyNumber": 1.9909088426582047,
+        "relativeCopyNumber": 0.6636362808860682
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[18P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "18",
+        "arm": "P",
+        "type": "LOSS",
+        "copyNumber": 2.1289875406184273,
+        "relativeCopyNumber": 0.7096625135394757
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[18Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "18",
+        "arm": "Q",
+        "type": "LOSS",
+        "copyNumber": 2.2297010327907345,
+        "relativeCopyNumber": 0.7432336775969115
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[1P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "1",
+        "arm": "P",
+        "type": "LOSS",
+        "copyNumber": 2.18078857711511,
+        "relativeCopyNumber": 0.7269295257050367
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[1Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "1",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 3.91665187734579,
+        "relativeCopyNumber": 1.30555062578193
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[20P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "20",
+        "arm": "P",
+        "type": "GAIN",
+        "copyNumber": 3.9937994330411066,
+        "relativeCopyNumber": 1.3312664776803689
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[20Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "20",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 4.033941463759578,
+        "relativeCopyNumber": 1.344647154586526
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[22P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "22",
+        "arm": "P",
+        "type": "GAIN",
+        "copyNumber": 4.086599718165517,
+        "relativeCopyNumber": 1.3621999060551724
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[22Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "22",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 4.039652874284674,
+        "relativeCopyNumber": 1.3465509580948913
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[3Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "3",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 4.009240534351587,
+        "relativeCopyNumber": 1.3364135114505291
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[4P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "4",
+        "arm": "P",
+        "type": "LOSS",
+        "copyNumber": 2.005382598530805,
+        "relativeCopyNumber": 0.668460866176935
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[4Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "4",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 3.8361477560245927,
+        "relativeCopyNumber": 1.2787159186748642
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[5P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "5",
+        "arm": "P",
+        "type": "LOSS",
+        "copyNumber": 1.9826949906817863,
+        "relativeCopyNumber": 0.6608983302272621
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[5Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "5",
+        "arm": "Q",
+        "type": "LOSS",
+        "copyNumber": 2.00721504887327,
+        "relativeCopyNumber": 0.6690716829577567
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[7P]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "7",
+        "arm": "P",
+        "type": "GAIN",
+        "copyNumber": 4.002117004754869,
+        "relativeCopyNumber": 1.3340390015849561
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[7Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "7",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 4.180694948342877,
+        "relativeCopyNumber": 1.393564982780959
+      },
+      {
+        "driver": {
+          "findingKey": "chrArmCopyNumber[9Q]",
+          "driverSource": "SOMATIC",
+          "reportedStatus": "CANDIDATE",
+          "driverInterpretation": "LOW",
+          "driverLikelihood": 0.0
+        },
+        "chromosome": "9",
+        "arm": "Q",
+        "type": "GAIN",
+        "copyNumber": 3.764297333213552,
+        "relativeCopyNumber": 1.2547657777378507
+      }
+    ],
+    "purityThreshold": null
+  },
+  "hlaAlleles": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "findingKey": "hlaAllele[A*01:01 1]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "A",
+        "alleleGroup": "01",
+        "hlaProtein": "01",
+        "isFirstCopy": true,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.96,
+        "refFragments": 258,
+        "tumorFragments": 1415,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      },
+      {
+        "findingKey": "hlaAllele[A*01:01 2]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "A",
+        "alleleGroup": "01",
+        "hlaProtein": "01",
+        "isFirstCopy": false,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.35,
+        "refFragments": 259,
+        "tumorFragments": 1415,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      },
+      {
+        "findingKey": "hlaAllele[B*08:01 1]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "B",
+        "alleleGroup": "08",
+        "hlaProtein": "01",
+        "isFirstCopy": true,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.35,
+        "refFragments": 219,
+        "tumorFragments": 633,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      },
+      {
+        "findingKey": "hlaAllele[B*40:02 1]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "B",
+        "alleleGroup": "40",
+        "hlaProtein": "02",
+        "isFirstCopy": true,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.96,
+        "refFragments": 213,
+        "tumorFragments": 736,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      },
+      {
+        "findingKey": "hlaAllele[C*03:04 1]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "C",
+        "alleleGroup": "03",
+        "hlaProtein": "04",
+        "isFirstCopy": true,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.96,
+        "refFragments": 247,
+        "tumorFragments": 801,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      },
+      {
+        "findingKey": "hlaAllele[C*07:01 1]",
+        "geneClass": "MHC_CLASS_I",
+        "geneSymbol": "C",
+        "alleleGroup": "07",
+        "hlaProtein": "01",
+        "isFirstCopy": true,
+        "qcStatus": [
+          "PASS"
+        ],
+        "germlineCopyNumber": 1,
+        "tumorCopyNumber": 1.35,
+        "refFragments": 228,
+        "tumorFragments": 626,
+        "rnaFragments": null,
+        "somaticMissense": 0.0,
+        "somaticNonsenseOrFrameshift": 0.0,
+        "somaticSplice": 0.0,
+        "somaticSynonymous": 0.0,
+        "somaticInframeIndel": 0.0
+      }
+    ],
+    "purityThreshold": null
+  },
+  "pharmacoGenotypes": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "findings": [
+      {
+        "findingKey": "pharmacoGenotype[DPYD:*1]",
+        "gene": "DPYD",
+        "allele": "*1",
+        "alleleCount": 2,
+        "function": "Normal Function",
+        "haplotype": "*1_HOM",
+        "linkedDrugs": "5-Fluorouracil;Capecitabine;Tegafur",
+        "urlPrescriptionInfo": "https://www.pharmgkb.org/guidelineAnnotation/PA166104939;https://www.pharmgkb.org/guidelineAnnotation/PA166104963;https://www.pharmgkb.org/guidelineAnnotation/PA166104944"
+      }
+    ],
+    "purityThreshold": null
+  },
+  "predictedTumorOrigin": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "findingKey": "predictedTumorOrigin",
+      "mode": "WGS",
+      "predictions": [
+        {
+          "findingKey": "predictedTumorOrigin[Skin: Melanoma]",
+          "cancerType": "Skin: Melanoma",
+          "likelihood": 0.9999672909959194,
+          "snvPairwiseClassifier": 0.9999022749232133,
+          "genomicPositionClassifier": 0.999655394368219,
+          "featureClassifier": 0.8531733529236921,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Cartilaginous neoplasm]",
+          "cancerType": "Bone/Soft tissue: Cartilaginous neoplasm",
+          "likelihood": 3.2709004080623034E-5,
+          "snvPairwiseClassifier": 7.742724620111653E-16,
+          "genomicPositionClassifier": 3.5017915666856395E-10,
+          "featureClassifier": 8.893032993130972E-10,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Anogenital]",
+          "cancerType": "Anogenital",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.6340598935032236E-6,
+          "genomicPositionClassifier": 2.951224158729613E-6,
+          "featureClassifier": 2.8783354850836566E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: GIST]",
+          "cancerType": "Bone/Soft tissue: GIST",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 2.2286552470357844E-13,
+          "genomicPositionClassifier": 2.443145593562124E-6,
+          "featureClassifier": 4.513493252038466E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Leiomyosarcoma]",
+          "cancerType": "Bone/Soft tissue: Leiomyosarcoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 7.232744355535336E-11,
+          "genomicPositionClassifier": 2.0670644183045706E-5,
+          "featureClassifier": 7.431829829103319E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Liposarcoma]",
+          "cancerType": "Bone/Soft tissue: Liposarcoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 3.2843498627652545E-13,
+          "genomicPositionClassifier": 2.1298801711585924E-6,
+          "featureClassifier": 8.207901941849914E-7,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Osteosarcoma]",
+          "cancerType": "Bone/Soft tissue: Osteosarcoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.769289758323881E-10,
+          "genomicPositionClassifier": 2.786684360959588E-5,
+          "featureClassifier": 4.2132647163455674E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Other]",
+          "cancerType": "Bone/Soft tissue: Other",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 7.328716003347783E-7,
+          "genomicPositionClassifier": 1.1258806429979056E-4,
+          "featureClassifier": 0.0013768623390089786,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Bone/Soft tissue: Undiff. sarcoma]",
+          "cancerType": "Bone/Soft tissue: Undiff. sarcoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 4.6648927177492495E-8,
+          "genomicPositionClassifier": 2.1534755148906013E-5,
+          "featureClassifier": 1.0262253959369576E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Breast: Other]",
+          "cancerType": "Breast: Other",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 5.672833201080492E-9,
+          "genomicPositionClassifier": 2.095618589902139E-6,
+          "featureClassifier": 5.1633869393472485E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Breast: Triple negative]",
+          "cancerType": "Breast: Triple negative",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 3.2800808410740185E-10,
+          "genomicPositionClassifier": 3.0391866364060213E-6,
+          "featureClassifier": 2.1799241703551851E-7,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[CNS: Glioma]",
+          "cancerType": "CNS: Glioma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 2.580037310667946E-14,
+          "genomicPositionClassifier": 7.71565983862113E-6,
+          "featureClassifier": 0.0016331901503038582,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[CNS: Medulloblastoma]",
+          "cancerType": "CNS: Medulloblastoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 6.307282438318421E-18,
+          "genomicPositionClassifier": 2.1993243318683224E-6,
+          "featureClassifier": 1.769151599068353E-7,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[CNS: Pilocytic astrocytoma]",
+          "cancerType": "CNS: Pilocytic astrocytoma",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 7.786313187413736E-18,
+          "genomicPositionClassifier": 1.1077662976047031E-5,
+          "featureClassifier": 3.7961283159517786E-7,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Colorectum/Small intestine/Appendix]",
+          "cancerType": "Colorectum/Small intestine/Appendix",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.274192206753958E-12,
+          "genomicPositionClassifier": 3.1878887209645145E-6,
+          "featureClassifier": 5.322876655383167E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Esophagus/Stomach]",
+          "cancerType": "Esophagus/Stomach",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 2.4005026440998758E-8,
+          "genomicPositionClassifier": 3.6304765134842102E-6,
+          "featureClassifier": 2.8575579965661284E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Gynecologic: Endometrium]",
+          "cancerType": "Gynecologic: Endometrium",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 9.107790404836201E-11,
+          "genomicPositionClassifier": 1.9394713536772714E-6,
+          "featureClassifier": 1.53324572355158E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Gynecologic: Ovary/Fallopian tube]",
+          "cancerType": "Gynecologic: Ovary/Fallopian tube",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 8.465991310274845E-12,
+          "genomicPositionClassifier": 7.65568935180016E-6,
+          "featureClassifier": 5.972232204463903E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[HPB: Bile duct/Gallbladder]",
+          "cancerType": "HPB: Bile duct/Gallbladder",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.1141660034786256E-7,
+          "genomicPositionClassifier": 6.689742306943357E-6,
+          "featureClassifier": 0.016059772860280656,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[HPB: Liver]",
+          "cancerType": "HPB: Liver",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 6.385436623709431E-12,
+          "genomicPositionClassifier": 1.4182900092627063E-6,
+          "featureClassifier": 0.1163639589074581,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[HPB: Pancreas]",
+          "cancerType": "HPB: Pancreas",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 3.5359950129682103E-12,
+          "genomicPositionClassifier": 2.282102457057788E-6,
+          "featureClassifier": 4.148199146784909E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Head and neck: Adenoid cystic]",
+          "cancerType": "Head and neck: Adenoid cystic",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.967178950677273E-9,
+          "genomicPositionClassifier": 1.8558611852956015E-9,
+          "featureClassifier": 5.214012717545747E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Head and neck: Other]",
+          "cancerType": "Head and neck: Other",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 5.525717976254999E-6,
+          "genomicPositionClassifier": 3.90960677137549E-6,
+          "featureClassifier": 4.651653666870428E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Head and neck: Salivary gland]",
+          "cancerType": "Head and neck: Salivary gland",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 5.839687989496956E-6,
+          "genomicPositionClassifier": 1.3475426275315316E-5,
+          "featureClassifier": 9.990454488603838E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Kidney: Chromophobe]",
+          "cancerType": "Kidney: Chromophobe",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.9927425716936436E-14,
+          "genomicPositionClassifier": 3.158462801614247E-7,
+          "featureClassifier": 1.334311824991782E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Kidney: Other]",
+          "cancerType": "Kidney: Other",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.2357583629603732E-8,
+          "genomicPositionClassifier": 6.85299805707381E-7,
+          "featureClassifier": 0.0015870411434298598,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Lung: Non-small cell: LUAD]",
+          "cancerType": "Lung: Non-small cell: LUAD",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 6.228988671169403E-11,
+          "genomicPositionClassifier": 4.069497505597008E-6,
+          "featureClassifier": 0.0014501429020640428,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Lung: Non-small cell: LUSC]",
+          "cancerType": "Lung: Non-small cell: LUSC",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 2.6421606667158032E-9,
+          "genomicPositionClassifier": 7.929621439451522E-7,
+          "featureClassifier": 1.713122938839558E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Lung: Small cell]",
+          "cancerType": "Lung: Small cell",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 8.816022546406588E-11,
+          "genomicPositionClassifier": 5.634893910978794E-7,
+          "featureClassifier": 1.2013049657320105E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Lymphoid tissue]",
+          "cancerType": "Lymphoid tissue",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 5.4598034537302495E-11,
+          "genomicPositionClassifier": 9.105709111462927E-9,
+          "featureClassifier": 4.0540042659046456E-5,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Mesothelium]",
+          "cancerType": "Mesothelium",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 7.22299061367928E-11,
+          "genomicPositionClassifier": 1.0727723950792694E-6,
+          "featureClassifier": 1.3369238030041492E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Myeloid: Acute myeloid leukemia]",
+          "cancerType": "Myeloid: Acute myeloid leukemia",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 4.352504427177225E-14,
+          "genomicPositionClassifier": 2.6660869030422612E-8,
+          "featureClassifier": 3.1025973323875275E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Myeloid: Myeloproliferative neoplasm]",
+          "cancerType": "Myeloid: Myeloproliferative neoplasm",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 3.0887701046868184E-18,
+          "genomicPositionClassifier": 9.133303405071664E-7,
+          "featureClassifier": 6.954738753863084E-9,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[NET: Colorectum/Small intestine]",
+          "cancerType": "NET: Colorectum/Small intestine",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 3.847396300582576E-12,
+          "genomicPositionClassifier": 9.872530767568704E-7,
+          "featureClassifier": 5.5709295679248495E-6,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[NET: Lung]",
+          "cancerType": "NET: Lung",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.2424306102967981E-10,
+          "genomicPositionClassifier": 5.838346560441345E-7,
+          "featureClassifier": 4.769750497806796E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[NET: Pancreas]",
+          "cancerType": "NET: Pancreas",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.0107087323491105E-9,
+          "genomicPositionClassifier": 7.430292611042063E-6,
+          "featureClassifier": 1.120090995290946E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Prostate]",
+          "cancerType": "Prostate",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 5.142790295825153E-15,
+          "genomicPositionClassifier": 5.0043577469402825E-6,
+          "featureClassifier": 1.3615495827872163E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Skin: Other]",
+          "cancerType": "Skin: Other",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 8.34071480419079E-5,
+          "genomicPositionClassifier": 5.306725035849782E-5,
+          "featureClassifier": 0.0017758341180387743,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Thyroid gland]",
+          "cancerType": "Thyroid gland",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 1.4860416150998276E-7,
+          "genomicPositionClassifier": 3.7266621029734376E-6,
+          "featureClassifier": 6.889336558932287E-4,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        },
+        {
+          "findingKey": "predictedTumorOrigin[Urothelial tract]",
+          "cancerType": "Urothelial tract",
+          "likelihood": 0.0,
+          "snvPairwiseClassifier": 2.3017208570921528E-7,
+          "genomicPositionClassifier": 4.854107450595903E-6,
+          "featureClassifier": 0.002792165137936652,
+          "altSjCohortClassifier": null,
+          "expressionPairwiseClassifier": null
+        }
+      ],
+      "visualisationFile": {
+        "fileName": "COLO829v012T.cuppa.vis.png"
+      }
+    },
+    "purityThreshold": null
+  },
+  "microsatelliteStability": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "findingKey": "microsatelliteStability",
+      "status": "MSS",
+      "indelsPerMb": {
+        "value": 0.1035,
+        "threshold": 4.0
+      },
+      "drivingGenes": []
+    },
+    "purityThreshold": null
+  },
+  "tumorMutationalLoad": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "findingKey": "tumorMutationalLoad",
+      "status": "HIGH",
+      "load": {
+        "value": 192.0,
+        "threshold": 140.0
+      }
+    },
+    "purityThreshold": null
+  },
+  "tumorMutationalBurden": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "findingKey": "tumorMutationalBurden",
+      "status": "HIGH",
+      "burdenPerMb": {
+        "value": 14.3169,
+        "threshold": 10.0
+      },
+      "svBurden": 117
+    },
+    "purityThreshold": null
+  },
+  "homologousRecombination": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "predictions": {
+        "PAN_CANCER": {
+          "findingKey": "homologousRecombination[PAN_CANCER]",
+          "cancerType": "PAN_CANCER",
+          "status": "HR_PROFICIENT",
+          "hrdProbability": {
+            "value": 0.0,
+            "threshold": 0.5
+          },
+          "brca1Probability": 0.0,
+          "brca2Probability": 0.0,
+          "hrdType": null
+        }
+      },
+      "drivingGenes": []
+    },
+    "purityThreshold": null
+  },
+  "mutationalSignature": {
+    "status": {
+      "status": "OK",
+      "errors": [],
+      "warnings": []
+    },
+    "finding": {
+      "findingKey": "mutationalSignature",
+      "signatureAllocations": [
+        {
+          "signature": "Sig7",
+          "etiology": "Ultraviolet light exposure",
+          "allocation": 23738.42,
+          "fraction": 0.60346
+        },
+        {
+          "signature": "Sig2",
+          "etiology": "APOBEC activity",
+          "allocation": 3749.941,
+          "fraction": 0.09533
+        },
+        {
+          "signature": "Sig8",
+          "etiology": "Unknown",
+          "allocation": 2643.078,
+          "fraction": 0.06719
+        },
+        {
+          "signature": "Sig18",
+          "etiology": "Reactive oxygen species",
+          "allocation": 2233.035,
+          "fraction": 0.05677
+        },
+        {
+          "signature": "Sig4",
+          "etiology": "Tobacco smoking",
+          "allocation": 1996.099,
+          "fraction": 0.05074
+        },
+        {
+          "signature": "Sig12",
+          "etiology": "Unknown",
+          "allocation": 1658.164,
+          "fraction": 0.04215
+        },
+        {
+          "signature": "Sig11",
+          "etiology": "Temozolomide treatment",
+          "allocation": 1374.25,
+          "fraction": 0.03494
+        },
+        {
+          "signature": "Sig17",
+          "etiology": "Unknown",
+          "allocation": 994.595,
+          "fraction": 0.02528
+        },
+        {
+          "signature": "Sig28",
+          "etiology": "Unknown",
+          "allocation": 507.255,
+          "fraction": 0.0129
+        },
+        {
+          "signature": "Sig24",
+          "etiology": "Aflatoxin exposure",
+          "allocation": 378.179,
+          "fraction": 0.00961
+        },
+        {
+          "signature": "Sig20",
+          "etiology": "Unknown",
+          "allocation": 63.983,
+          "fraction": 0.00163
+        }
+      ],
+      "unallocatedAllocation": 4676.466,
+      "unallocatedFraction": 0.11888
+    },
+    "purityThreshold": null
+  },
+  "rnaQc": null,
+  "highExpressionGenes": {
+    "status": {
+      "status": "NOT_AVAILABLE",
+      "errors": [
+        "RNA_REQUIRED"
+      ],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null
+  },
+  "lowExpressionGenes": {
+    "status": {
+      "status": "NOT_AVAILABLE",
+      "errors": [
+        "RNA_REQUIRED"
+      ],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null
+  },
+  "rnaFusions": {
+    "status": {
+      "status": "NOT_AVAILABLE",
+      "errors": [
+        "RNA_REQUIRED"
+      ],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null
+  },
+  "novelSpliceJunctions": {
+    "status": {
+      "status": "NOT_AVAILABLE",
+      "errors": [
+        "RNA_REQUIRED"
+      ],
+      "warnings": []
+    },
+    "findings": [],
+    "purityThreshold": null
+  }
+}
