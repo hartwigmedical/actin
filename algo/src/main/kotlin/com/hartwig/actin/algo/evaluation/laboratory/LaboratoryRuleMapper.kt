@@ -50,13 +50,9 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
             ),
             EligibilityRule.HAS_INR_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.INTERNATIONAL_NORMALIZED_RATIO),
             EligibilityRule.HAS_PT_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.PROTHROMBIN_TIME),
-            EligibilityRule.HAS_PT_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(
-                LabMeasurement.PROTHROMBIN_TIME
-            ),
+            EligibilityRule.HAS_PT_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(LabMeasurement.PROTHROMBIN_TIME),
             EligibilityRule.HAS_APTT_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.ACTIVATED_PARTIAL_THROMBOPLASTIN_TIME),
-            EligibilityRule.HAS_APTT_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(
-                LabMeasurement.ACTIVATED_PARTIAL_THROMBOPLASTIN_TIME
-            ),
+            EligibilityRule.HAS_APTT_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(LabMeasurement.ACTIVATED_PARTIAL_THROMBOPLASTIN_TIME),
             EligibilityRule.HAS_PTT_ULN_OF_AT_MOST_X to hasLimitedPTTCreator(),
             EligibilityRule.HAS_ALBI_GRADE_X to hasSpecificAlbiGradeCreator(),
             EligibilityRule.HAS_ALBUMIN_G_PER_DL_OF_AT_LEAST_X to hasSufficientLabValueCreator(
@@ -94,30 +90,17 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
             EligibilityRule.HAS_CREATININE_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(
                 LabMeasurement.CREATININE
             ),
-            EligibilityRule.HAS_EGFR_CKD_EPI_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(
-                CreatinineClearanceMethod.EGFR_CKD_EPI
-            ),
-            EligibilityRule.HAS_EGFR_MDRD_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(
-                CreatinineClearanceMethod.EGFR_MDRD
-            ),
-            EligibilityRule.HAS_CREATININE_CLEARANCE_CG_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(
-                CreatinineClearanceMethod.COCKCROFT_GAULT
-            ),
-            EligibilityRule.HAS_CREATININE_CLEARANCE_BETWEEN_X_AND_Y to hasCreatinineClearanceBetweenValuesCreator(
-                CreatinineClearanceMethod.COCKCROFT_GAULT
-            ),
+            EligibilityRule.HAS_EGFR_CKD_EPI_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(CreatinineClearanceMethod.EGFR_CKD_EPI),
+            EligibilityRule.HAS_EGFR_MDRD_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(CreatinineClearanceMethod.EGFR_MDRD),
+            EligibilityRule.HAS_CREATININE_CLEARANCE_CG_OF_AT_LEAST_X to hasSufficientCreatinineClearanceCreator(CreatinineClearanceMethod.COCKCROFT_GAULT),
+            EligibilityRule.HAS_CREATININE_CLEARANCE_BETWEEN_X_AND_Y to hasCreatinineClearanceBetweenValuesCreator(CreatinineClearanceMethod.COCKCROFT_GAULT),
             EligibilityRule.HAS_MEASURED_CREATININE_CLEARANCE_OF_AT_LEAST_X to hasSufficientMeasuredCreatinineClearanceCreator(),
             EligibilityRule.HAS_BNP_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.NT_PRO_BNP),
             EligibilityRule.HAS_TROPONIN_I_OR_T_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.HIGH_SENSITIVITY_TROPONIN_T),
             EligibilityRule.HAS_TRIGLYCERIDE_MMOL_PER_L_OF_AT_MOST_X to hasLimitedLabValueCreator(LabMeasurement.TRIGLYCERIDE),
             EligibilityRule.HAS_AMYLASE_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.AMYLASE),
             EligibilityRule.HAS_LIPASE_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.LIPASE),
-            EligibilityRule.HAS_ABNORMAL_ELECTROLYTE_LEVELS to {
-                HasAbnormalElectrolyteLevels(
-                    minValidLabDate(),
-                    minPassLabDate()
-                )
-            },
+            EligibilityRule.HAS_ABNORMAL_ELECTROLYTE_LEVELS to { HasAbnormalElectrolyteLevels(minValidLabDate(), minPassLabDate()) },
             EligibilityRule.HAS_CALCIUM_MG_PER_DL_OF_AT_MOST_X to hasLimitedLabValueCreator(
                 LabMeasurement.CALCIUM,
                 LabUnit.MILLIGRAMS_PER_DECILITER
@@ -173,12 +156,8 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
             EligibilityRule.HAS_LDH_ULN_OF_AT_MOST_X to hasLimitedLabValueULNCreator(LabMeasurement.LACTATE_DEHYDROGENASE),
             EligibilityRule.HAS_PSA_UG_PER_L_OF_AT_LEAST_X to hasSufficientLabValueCreator(LabMeasurement.PROSTATE_SPECIFIC_ANTIGEN),
             EligibilityRule.HAS_PSA_LLN_OF_AT_LEAST_X to hasSufficientLabValueLLNCreator(LabMeasurement.PROSTATE_SPECIFIC_ANTIGEN),
-            EligibilityRule.HAS_TOTAL_PROTEIN_G_PER_L_IN_URINE_OF_AT_LEAST_X to hasSufficientLabValueCreator(
-                LabMeasurement.TOTAL_PROTEIN_URINE
-            ),
-            EligibilityRule.HAS_TOTAL_PROTEIN_G_IN_24H_URINE_OF_AT_LEAST_X to hasSufficientLabValueCreator(
-                LabMeasurement.TOTAL_PROTEIN_24U
-            ),
+            EligibilityRule.HAS_TOTAL_PROTEIN_G_PER_L_IN_URINE_OF_AT_LEAST_X to hasSufficientLabValueCreator(LabMeasurement.TOTAL_PROTEIN_URINE),
+            EligibilityRule.HAS_TOTAL_PROTEIN_G_IN_24H_URINE_OF_AT_LEAST_X to hasSufficientLabValueCreator(LabMeasurement.TOTAL_PROTEIN_24U),
             EligibilityRule.HAS_GLUCOSE_FASTING_PLASMA_MMOL_PER_L_OF_AT_MOST_X to undeterminedLabValueCreator("fasting plasma glucose"),
             EligibilityRule.HAS_FREE_THYROXINE_WITHIN_INSTITUTIONAL_NORMAL_LIMITS to hasLabValueWithinInstitutionalNormalLimitCreator(
                 LabMeasurement.FREE_THYROXINE
@@ -232,10 +211,7 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
         }
     }
 
-    private fun hasLimitedLabValueCreator(
-        measurement: LabMeasurement,
-        targetUnit: LabUnit = measurement.defaultUnit
-    ): FunctionCreator {
+    private fun hasLimitedLabValueCreator(measurement: LabMeasurement, targetUnit: LabUnit = measurement.defaultUnit): FunctionCreator {
         return { function: EligibilityFunction ->
             val maxValue = function.param<DoubleParameter>(0).value
             createLabEvaluator(measurement, HasLimitedLabValue(maxValue, measurement, targetUnit))
@@ -292,20 +268,14 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
     private fun hasLimitedBilirubinPercentageCreator(): FunctionCreator {
         return { function: EligibilityFunction ->
             val maxPercentage = function.param<DoubleParameter>(0).value
-            createLabEvaluator(
-                LabMeasurement.DIRECT_BILIRUBIN,
-                HasLimitedBilirubinPercentageOfTotal(maxPercentage, minValidLabDate())
-            )
+            createLabEvaluator(LabMeasurement.DIRECT_BILIRUBIN, HasLimitedBilirubinPercentageOfTotal(maxPercentage, minValidLabDate()))
         }
     }
 
     private fun hasLimitedIndirectBilirubinCreator(): FunctionCreator {
         return { function: EligibilityFunction ->
             val maxValue = function.param<DoubleParameter>(0).value
-            createLabEvaluator(
-                LabMeasurement.DIRECT_BILIRUBIN,
-                HasLimitedIndirectBilirubinULN(maxValue, minValidLabDate())
-            )
+            createLabEvaluator(LabMeasurement.DIRECT_BILIRUBIN, HasLimitedIndirectBilirubinULN(maxValue, minValidLabDate()))
         }
     }
 
@@ -313,14 +283,9 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
         return { function: EligibilityFunction ->
             val minCreatinineClearance = function.param<DoubleParameter>(0).value
             val measurement = retrieveForMethod(method)
-            val minimalDateWeightMeasurements =
-                referenceDateProvider().date().minusMonths(BODY_WEIGHT_MAX_AGE_MONTHS.toLong())
+            val minimalDateWeightMeasurements = referenceDateProvider().date().minusMonths(BODY_WEIGHT_MAX_AGE_MONTHS.toLong())
             val main =
-                createLabEvaluator(
-                    measurement,
-                    HasSufficientLabValue(minCreatinineClearance, measurement, measurement.defaultUnit),
-                    false
-                )
+                createLabEvaluator(measurement, HasSufficientLabValue(minCreatinineClearance, measurement, measurement.defaultUnit), false)
 
             val fallback = createLabEvaluator(
                 LabMeasurement.CREATININE,
@@ -339,26 +304,15 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
             val minValue = function.param<DoubleParameter>(0).value
             val maxValue = function.param<DoubleParameter>(1).value
             val measurement = retrieveForMethod(method)
-            val mininumDateForBodyWeights =
-                referenceDateProvider().date().minusMonths(BODY_WEIGHT_MAX_AGE_MONTHS.toLong())
+            val mininumDateForBodyWeights = referenceDateProvider().date().minusMonths(BODY_WEIGHT_MAX_AGE_MONTHS.toLong())
             val minFunction = createLabEvaluator(
                 measurement,
-                HasSufficientDerivedCreatinineClearance(
-                    referenceDateProvider().year(),
-                    method,
-                    minValue,
-                    mininumDateForBodyWeights
-                ),
+                HasSufficientDerivedCreatinineClearance(referenceDateProvider().year(), method, minValue, mininumDateForBodyWeights),
                 false
             )
             val maxFunction = createLabEvaluator(
                 measurement,
-                HasLimitedDerivedCreatinineClearance(
-                    referenceDateProvider().year(),
-                    method,
-                    maxValue,
-                    mininumDateForBodyWeights
-                )
+                HasLimitedDerivedCreatinineClearance(referenceDateProvider().year(), method, maxValue, mininumDateForBodyWeights)
             )
             And(listOf(minFunction, maxFunction))
         }
@@ -413,8 +367,7 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
 
     private fun hasPotentialHypocalcemiaCreator(): FunctionCreator {
         return {
-            val calciumBelowLLN: EvaluationFunction =
-                Not(createLabEvaluator(LabMeasurement.CALCIUM, HasSufficientLabValueLLN(1.0), false))
+            val calciumBelowLLN: EvaluationFunction = Not(createLabEvaluator(LabMeasurement.CALCIUM, HasSufficientLabValueLLN(1.0), false))
             val hasHadPriorHypocalcemia = HasHadComorbidityWithIcdCode(
                 icdModel(),
                 setOf(IcdCode(IcdConstants.CALCIUM_DEFICIENCY_CODE)),
@@ -434,12 +387,7 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
         function: SingleLabValueEvaluationFunction,
         highestFirst: Boolean = true
     ): EvaluationFunction {
-        return LabMeasurementEvaluator(
-            SingleLabValueSelector(measurement, highestFirst),
-            function,
-            minValidLabDate(),
-            minPassLabDate()
-        )
+        return LabMeasurementEvaluator(SingleLabValueSelector(measurement, highestFirst), function, minValidLabDate(), minPassLabDate())
     }
 
     private fun minValidLabDate(): LocalDate {
