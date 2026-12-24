@@ -144,6 +144,14 @@
                     <artifactId>jooq-codegen-maven</artifactId>
                     <version>${jooq.version}</version>
                 </plugin>
+		<plugin>
+		    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin.version}</version>
+                    <configuration>
+                        <argLine>-Djdk.attach.allowAttachSelf=true</argLine>
+                    </configuration>
+		</plugin>
             </plugins>
         </pluginManagement>
     </build>

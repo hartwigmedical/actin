@@ -23,10 +23,17 @@ class ReportLabelsTest {
     }
 
     @Test
-    fun `Should substitute parameters`() {
+    fun `Should return null for an optional label absent from the default resource`() {
         val labels = ReportLabels.load()
+        assertThat(labels.footer.ctgovDisclaimer("2024-01-01")).isNull()
+    }
+
+    @Test
+    fun `Should substitute parameters for an optional label present in an override file`() {
+        val overridePath = ReportLabelsTest::class.java.getResource("/labels/ctgov_override.properties")!!.path
+        val labels = ReportLabels.load(listOf(overridePath))
         assertThat(labels.footer.ctgovDisclaimer("2024-01-01"))
-            .startsWith("Trials marked with asterisk (*) were sourced from ClinicalTrials.gov on 2024-01-01.")
+            .isEqualTo("Trials marked with asterisk (*) were sourced from ClinicalTrials.gov on 2024-01-01.")
     }
 
     @Test
