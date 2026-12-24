@@ -144,6 +144,10 @@ class LaboratoryRuleMapper(resources: RuleMappingResources) : RuleMapper(resourc
                 LabMeasurement.TESTOSTERONE,
                 LabUnit.NANOGRAMS_PER_DECILITER
             ),
+            EligibilityRule.HAS_CORTISOL_NG_PER_DL_OF_AT_LEAST_X to hasSufficientLabValueCreator(
+                LabMeasurement.CORTISOL_IN_SALIVA,
+                LabUnit.NANOGRAMS_PER_DECILITER
+            ),
             EligibilityRule.HAS_CORTISOL_LLN_OF_AT_LEAST_X to hasSufficientLabValueLLNCreator(LabMeasurement.CORTISOL),
             EligibilityRule.HAS_AFP_ULN_OF_AT_LEAST_X to hasSufficientLabValueULNCreator(LabMeasurement.ALPHA_FETOPROTEIN),
             EligibilityRule.HAS_CA125_ULN_OF_AT_LEAST_X to hasSufficientLabValueULNCreator(LabMeasurement.CARBOHYDRATE_ANTIGEN_125),

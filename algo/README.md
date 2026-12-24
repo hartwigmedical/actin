@@ -551,6 +551,7 @@ _Hormones_
 | Rule                                          | When does a patient pass evaluation?            | Note                                                                                                                     |
 |-----------------------------------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | HAS_SERUM_TESTOSTERONE_NG_PER_DL_OF_AT_MOST_X | Serum testosterone (TESTOSTERONE) in ng/dL <= X | In case TESTOSTERONE is measured in nmol/L, the value is converted using TESTOSTERONE[nmol/L]=TESTOSTERONE[ng/dL]/28.842 |
+| HAS_CORTISOL_NG_PER_DL_OF_AT_LEAST_X          | Cortisol (CORTISOL) in ng/dL => X               | Cortisol values should be measured in the morning                                                                        |
 | HAS_CORTISOL_LLN_OF_AT_LEAST_X                | Cortisol (CORTISOL) in nmol/L => X*LLN          | Cortisol values should be measured in the morning                                                                        |
 
 _Tumor markers_
