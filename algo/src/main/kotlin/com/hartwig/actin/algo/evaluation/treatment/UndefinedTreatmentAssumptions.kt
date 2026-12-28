@@ -1,5 +1,6 @@
 package com.hartwig.actin.algo.evaluation.treatment
 
+import com.hartwig.actin.algo.evaluation.tumor.DoidEvaluationFunctions
 import com.hartwig.actin.datamodel.PatientRecord
 import com.hartwig.actin.datamodel.clinical.treatment.DrugTreatment
 import com.hartwig.actin.datamodel.clinical.treatment.DrugType
@@ -18,7 +19,7 @@ object UndefinedTreatmentAssumptions {
     fun assumeDrugTypes(
         record: PatientRecord, doidModel: DoidModel, assumeCheckpointInhibitor: Boolean, assumePlatinum: Boolean
     ): AssumedRecord {
-        if (!UndefinedTreatments.isNsclc(record, doidModel)) {
+        if (!DoidEvaluationFunctions.isNsclc(doidModel, record.tumor.doids)) {
             return AssumedRecord(record, emptyList())
         }
 
