@@ -1,7 +1,5 @@
 package com.hartwig.actin.algo.evaluation.treatment
 
-import com.hartwig.actin.algo.doid.DoidConstants
-import com.hartwig.actin.algo.evaluation.tumor.DoidEvaluationFunctions
 import com.hartwig.actin.datamodel.PatientRecord
 import com.hartwig.actin.datamodel.clinical.treatment.DrugTreatment
 import com.hartwig.actin.datamodel.clinical.treatment.DrugType
@@ -13,25 +11,14 @@ object UndefinedTreatmentAssumptions {
 
     const val CHECKPOINT_INHIBITOR_MESSAGE =
         "Undefined immunotherapy or chemo-immunotherapy for NSCLC based on provided treatments - assumed immune checkpoint inhibitor"
-    const val PLATINUM_MESSAGE =
-        "Undefined chemo-immunotherapy or chemoradiation for NSCLC based on provided treatments - assumed platinum-based"
-
-    private const val UNDEFINED_IMMUNOTHERAPY_NAME = "IMMUNOTHERAPY"
-    private const val UNDEFINED_CHEMO_IMMUNOTHERAPY_NAME = "CHEMOTHERAPY+IMMUNOTHERAPY"
-    private const val UNDEFINED_CHEMO_NAME = "CHEMOTHERAPY"
-    private const val UNDEFINED_RADIOTHERAPY_NAME = "RADIOTHERAPY"
+    val PLATINUM_MESSAGE = UndefinedTreatments.assumedPlatinumMessage("chemo-immunotherapy or chemoradiation", "NSCLC")
 
     data class AssumedRecord(val record: PatientRecord, val messages: List<String>)
 
     fun assumeDrugTypes(
         record: PatientRecord, doidModel: DoidModel, assumeCheckpointInhibitor: Boolean, assumePlatinum: Boolean
     ): AssumedRecord {
-        if (!DoidEvaluationFunctions.isOfDoidType(
-                doidModel,
-                record.tumor.doids,
-                DoidConstants.LUNG_NON_SMALL_CELL_CARCINOMA_DOID
-            )
-        ) {
+        if (!UndefinedTreatments.isNsclc(record, doidModel)) {
             return AssumedRecord(record, emptyList())
         }
 
@@ -40,7 +27,7 @@ object UndefinedTreatmentAssumptions {
 
         if (assumeCheckpointInhibitor) {
             val assumedHistory = history.mapDrugTreatments { _, treatment ->
-                if (treatment.name in setOf(UNDEFINED_IMMUNOTHERAPY_NAME, UNDEFINED_CHEMO_IMMUNOTHERAPY_NAME)) {
+                if (treatment.name in setOf(UndefinedTreatments.IMMUNOTHERAPY, UndefinedTreatments.CHEMO_IMMUNOTHERAPY)) {
                     treatment.withDrugType(TreatmentCategory.IMMUNOTHERAPY, DrugType.IMMUNE_CHECKPOINT_INHIBITOR)
                 } else treatment
             }
@@ -53,8 +40,8 @@ object UndefinedTreatmentAssumptions {
         if (assumePlatinum) {
             val assumedHistory = history.mapDrugTreatments { entry, treatment ->
                 val isUndefinedChemoradiation =
-                    treatment.name == UNDEFINED_CHEMO_NAME && entry.treatments.any { it.name == UNDEFINED_RADIOTHERAPY_NAME }
-                if (treatment.name == UNDEFINED_CHEMO_IMMUNOTHERAPY_NAME || isUndefinedChemoradiation) {
+                    treatment.name == UndefinedTreatments.CHEMOTHERAPY && UndefinedTreatments.isUndefinedChemoradiation(entry)
+                if (treatment.name == UndefinedTreatments.CHEMO_IMMUNOTHERAPY || isUndefinedChemoradiation) {
                     treatment.withDrugType(TreatmentCategory.CHEMOTHERAPY, DrugType.PLATINUM_COMPOUND)
                 } else treatment
             }
