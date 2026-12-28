@@ -2,7 +2,6 @@ package com.hartwig.actin.algo.evaluation.treatment
 
 import com.hartwig.actin.datamodel.PatientRecord
 import com.hartwig.actin.datamodel.clinical.treatment.DrugType
-import com.hartwig.actin.datamodel.clinical.treatment.Treatment
 import com.hartwig.actin.datamodel.clinical.treatment.TreatmentCategory
 import com.hartwig.actin.datamodel.clinical.treatment.history.Intent
 
@@ -12,16 +11,16 @@ class TreatmentHistoryAnalysis(private val record: PatientRecord, private val pl
 
     fun receivedPlatinumTripletOrAbove() = platinumCombinations.any { it >= 3 }
 
-    fun receivedUndefinedChemoradiation(): Boolean = hasAllTreatments(setOf("CHEMOTHERAPY", "RADIOTHERAPY"))
+    fun receivedUndefinedChemoradiation(): Boolean = record.oncologicalHistory.any(UndefinedTreatments::isUndefinedChemoradiation)
 
-    fun receivedUndefinedChemoImmunotherapy(): Boolean = hasAllTreatments(setOf("CHEMOTHERAPY+IMMUNOTHERAPY"))
+    fun receivedUndefinedChemoImmunotherapy(): Boolean = hasAllTreatments(setOf(UndefinedTreatments.CHEMO_IMMUNOTHERAPY))
 
-    fun receivedUndefinedChemotherapy(): Boolean = hasAllTreatments(setOf("CHEMOTHERAPY"))
+    fun receivedUndefinedChemotherapy(): Boolean = hasAllTreatments(setOf(UndefinedTreatments.CHEMOTHERAPY))
 
     fun receivedAnyUndefinedChemotherapy(): Boolean = receivedUndefinedChemoImmunotherapy() || receivedUndefinedChemotherapy()
 
     private fun hasAllTreatments(treatmentNames: Set<String>): Boolean =
-        record.oncologicalHistory.any { it.treatments.map(Treatment::name).containsAll(treatmentNames) }
+        record.oncologicalHistory.any { UndefinedTreatments.hasAllTreatments(it, treatmentNames) }
 
     companion object {
         fun create(record: PatientRecord, ignoreCurativeNeoAdjuvantOrAdjuvant: Boolean = false): TreatmentHistoryAnalysis {

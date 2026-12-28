@@ -41,6 +41,16 @@ class TreatmentRuleMapper(resources: RuleMappingResources) : RuleMapper(resource
     private val referenceDate = referenceDateProvider().date()
 
     override fun createMappings(): Map<EligibilityRule, FunctionCreator> {
+        return createTreatmentMappings().mapValues { (_, creator) -> withAssumedDrugTypes(creator) }
+    }
+
+    private fun withAssumedDrugTypes(creator: FunctionCreator): FunctionCreator {
+        return { function: EligibilityFunction ->
+            AssumeDrugTypesForUndefinedTreatments.wrapIfApplicable(creator(function), function, doidModel())
+        }
+    }
+
+    private fun createTreatmentMappings(): Map<EligibilityRule, FunctionCreator> {
         return mapOf(
             EligibilityRule.IS_NOT_ELIGIBLE_FOR_TREATMENT_WITH_CURATIVE_INTENT to { IsNotEligibleForCurativeTreatment() },
             EligibilityRule.IS_ELIGIBLE_FOR_ON_LABEL_TREATMENT_X to isEligibleForOnLabelTreatmentCreator(),
