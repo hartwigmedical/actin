@@ -26,7 +26,12 @@ object UndefinedTreatmentAssumptions {
     fun assumeDrugTypes(
         record: PatientRecord, doidModel: DoidModel, assumeCheckpointInhibitor: Boolean, assumePlatinum: Boolean
     ): AssumedRecord {
-        if (!DoidEvaluationFunctions.isOfDoidType(doidModel, record.tumor.doids, DoidConstants.LUNG_NON_SMALL_CELL_CARCINOMA_DOID)) {
+        if (!DoidEvaluationFunctions.isOfDoidType(
+                doidModel,
+                record.tumor.doids,
+                DoidConstants.LUNG_NON_SMALL_CELL_CARCINOMA_DOID
+            )
+        ) {
             return AssumedRecord(record, emptyList())
         }
 
@@ -59,7 +64,11 @@ object UndefinedTreatmentAssumptions {
             }
         }
 
-        return if (messages.isEmpty()) AssumedRecord(record, emptyList()) else AssumedRecord(record.copy(oncologicalHistory = history), messages)
+        return if (messages.isEmpty()) AssumedRecord(record, emptyList()) else AssumedRecord(
+            record.copy(
+                oncologicalHistory = history
+            ), messages
+        )
     }
 
     private fun List<TreatmentHistoryEntry>.mapDrugTreatments(

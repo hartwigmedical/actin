@@ -21,7 +21,12 @@ class AssumeDrugTypesForUndefinedTreatments(
 
     override fun evaluate(record: PatientRecord): Evaluation {
         val (assumedRecord, messages) =
-            UndefinedTreatmentAssumptions.assumeDrugTypes(record, doidModel, assumeImmuneCheckpointInhibitor, assumePlatinum)
+            UndefinedTreatmentAssumptions.assumeDrugTypes(
+                record,
+                doidModel,
+                assumeImmuneCheckpointInhibitor,
+                assumePlatinum
+            )
         if (messages.isEmpty()) {
             return function.evaluate(record)
         }
@@ -38,7 +43,11 @@ class AssumeDrugTypesForUndefinedTreatments(
     }
 
     companion object {
-        fun wrapIfApplicable(evaluationFunction: EvaluationFunction, function: EligibilityFunction, doidModel: DoidModel): EvaluationFunction {
+        fun wrapIfApplicable(
+            evaluationFunction: EvaluationFunction,
+            function: EligibilityFunction,
+            doidModel: DoidModel
+        ): EvaluationFunction {
             val checkpointInhibitor = requestsDrugType(function, DrugType.IMMUNE_CHECKPOINT_INHIBITOR)
             val platinum = requestsDrugType(function, DrugType.PLATINUM_COMPOUND)
             return if (checkpointInhibitor || platinum) {

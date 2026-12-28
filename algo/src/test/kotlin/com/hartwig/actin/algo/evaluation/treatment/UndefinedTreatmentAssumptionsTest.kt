@@ -32,8 +32,16 @@ class UndefinedTreatmentAssumptionsTest {
             DrugTreatment(
                 "CHEMOTHERAPY+IMMUNOTHERAPY",
                 setOf(
-                    StandardDrug(name = "UNKNOWN_CHEMOTHERAPY_DRUG", category = TreatmentCategory.CHEMOTHERAPY, drugTypes = emptySet()),
-                    StandardDrug(name = "UNKNOWN_IMMUNOTHERAPY_DRUG", category = TreatmentCategory.IMMUNOTHERAPY, drugTypes = emptySet())
+                    StandardDrug(
+                        name = "UNKNOWN_CHEMOTHERAPY_DRUG",
+                        category = TreatmentCategory.CHEMOTHERAPY,
+                        drugTypes = emptySet()
+                    ),
+                    StandardDrug(
+                        name = "UNKNOWN_IMMUNOTHERAPY_DRUG",
+                        category = TreatmentCategory.IMMUNOTHERAPY,
+                        drugTypes = emptySet()
+                    )
                 )
             )
         )
@@ -56,8 +64,16 @@ class UndefinedTreatmentAssumptionsTest {
         TumorTestFactory.withDoids(setOf(doid)).copy(oncologicalHistory = oncologicalHistory)
 
     private fun assume(
-        doid: String, history: List<TreatmentHistoryEntry>, checkpointInhibitor: Boolean = true, platinum: Boolean = true
-    ) = UndefinedTreatmentAssumptions.assumeDrugTypes(recordWith(doid, history), doidModel, checkpointInhibitor, platinum)
+        doid: String,
+        history: List<TreatmentHistoryEntry>,
+        checkpointInhibitor: Boolean = true,
+        platinum: Boolean = true
+    ) = UndefinedTreatmentAssumptions.assumeDrugTypes(
+        recordWith(doid, history),
+        doidModel,
+        checkpointInhibitor,
+        platinum
+    )
 
     @Test
     fun `Should assume immune checkpoint inhibitor for undefined immunotherapy in NSCLC`() {
@@ -86,12 +102,17 @@ class UndefinedTreatmentAssumptionsTest {
 
     @Test
     fun `Should only assume requested drug types`() {
-        val onlyCheckpointInhibitor = assume(nsclc, undefinedChemoImmunotherapy, checkpointInhibitor = true, platinum = false)
-        assertThat(onlyCheckpointInhibitor.record.oncologicalHistory.single().isOfType(DrugType.PLATINUM_COMPOUND)).isNotEqualTo(true)
+        val onlyCheckpointInhibitor =
+            assume(nsclc, undefinedChemoImmunotherapy, checkpointInhibitor = true, platinum = false)
+        assertThat(
+            onlyCheckpointInhibitor.record.oncologicalHistory.single().isOfType(DrugType.PLATINUM_COMPOUND)
+        ).isNotEqualTo(true)
         assertThat(onlyCheckpointInhibitor.messages).containsExactly(checkpointInhibitorMessage)
 
         val onlyPlatinum = assume(nsclc, undefinedChemoImmunotherapy, checkpointInhibitor = false, platinum = true)
-        assertThat(onlyPlatinum.record.oncologicalHistory.single().isOfType(DrugType.IMMUNE_CHECKPOINT_INHIBITOR)).isNotEqualTo(true)
+        assertThat(
+            onlyPlatinum.record.oncologicalHistory.single().isOfType(DrugType.IMMUNE_CHECKPOINT_INHIBITOR)
+        ).isNotEqualTo(true)
         assertThat(onlyPlatinum.record.oncologicalHistory.single().isOfType(DrugType.PLATINUM_COMPOUND)).isTrue()
         assertThat(onlyPlatinum.messages).containsExactly(platinumMessage)
     }
@@ -100,7 +121,12 @@ class UndefinedTreatmentAssumptionsTest {
     fun `Should not assume platinum for undefined immunotherapy or plain undefined chemotherapy in NSCLC`() {
         listOf(undefinedImmunotherapy, undefinedChemotherapy).forEach {
             val record = recordWith(nsclc, it)
-            val result = UndefinedTreatmentAssumptions.assumeDrugTypes(record, doidModel, assumeCheckpointInhibitor = false, assumePlatinum = true)
+            val result = UndefinedTreatmentAssumptions.assumeDrugTypes(
+                record,
+                doidModel,
+                assumeCheckpointInhibitor = false,
+                assumePlatinum = true
+            )
             assertThat(result.record).isSameAs(record)
             assertThat(result.messages).isEmpty()
         }
@@ -109,7 +135,12 @@ class UndefinedTreatmentAssumptionsTest {
     @Test
     fun `Should not assume checkpoint inhibitor for plain undefined chemotherapy in NSCLC`() {
         val record = recordWith(nsclc, undefinedChemotherapy)
-        val result = UndefinedTreatmentAssumptions.assumeDrugTypes(record, doidModel, assumeCheckpointInhibitor = true, assumePlatinum = true)
+        val result = UndefinedTreatmentAssumptions.assumeDrugTypes(
+            record,
+            doidModel,
+            assumeCheckpointInhibitor = true,
+            assumePlatinum = true
+        )
         assertThat(result.record).isSameAs(record)
         assertThat(result.messages).isEmpty()
     }
@@ -127,10 +158,21 @@ class UndefinedTreatmentAssumptionsTest {
     @Test
     fun `Should not change immunotherapy with known drug types in NSCLC`() {
         val defined = listOf(
-            entryOf(TreatmentTestFactory.drugTreatment("Pembrolizumab", TreatmentCategory.IMMUNOTHERAPY, setOf(DrugType.ANTI_PD_1)))
+            entryOf(
+                TreatmentTestFactory.drugTreatment(
+                    "Pembrolizumab",
+                    TreatmentCategory.IMMUNOTHERAPY,
+                    setOf(DrugType.ANTI_PD_1)
+                )
+            )
         )
         val record = recordWith(nsclc, defined)
-        val result = UndefinedTreatmentAssumptions.assumeDrugTypes(record, doidModel, assumeCheckpointInhibitor = true, assumePlatinum = true)
+        val result = UndefinedTreatmentAssumptions.assumeDrugTypes(
+            record,
+            doidModel,
+            assumeCheckpointInhibitor = true,
+            assumePlatinum = true
+        )
         assertThat(result.record).isSameAs(record)
         assertThat(result.messages).isEmpty()
     }
