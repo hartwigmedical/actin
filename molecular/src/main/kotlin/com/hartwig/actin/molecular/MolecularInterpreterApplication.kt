@@ -13,6 +13,8 @@ import com.hartwig.actin.molecular.evidence.EvidenceAnnotator
 import com.hartwig.actin.molecular.evidence.EvidenceAnnotatorFactory
 import com.hartwig.actin.molecular.evidence.ServeLoader
 import com.hartwig.actin.molecular.evidence.known.KnownEventResolverFactory
+import com.hartwig.actin.molecular.findings.FindingsExtractor
+import com.hartwig.actin.molecular.findings.fromFindingsRefGenomeVersion
 import com.hartwig.actin.molecular.orange.MolecularRecordAnnotator
 import com.hartwig.actin.molecular.orange.OrangeExtractor
 import com.hartwig.actin.molecular.panel.IhcAnnotator
@@ -61,10 +63,11 @@ class MolecularInterpreterApplication(private val config: MolecularInterpreterCo
 
         val patientGender = inputData.clinical.patient.gender
         val orangeMolecularTests = interpretOrangeRecord(tumorDoids, inputData, patientGender)
+        val findingsMolecularTests = interpretFindingsRecord(tumorDoids, inputData, patientGender)
 
         val clinicalMolecularTests = interpretClinicalMolecularTests(config, inputData.clinical, tumorDoids, inputData)
 
-        val allTests = orangeMolecularTests + clinicalMolecularTests
+        val allTests = orangeMolecularTests + findingsMolecularTests + clinicalMolecularTests
         MolecularTestPrinter(DatamodelPrinter.withDefaultIndentation()).print(allTests)
 
         val patientRecord = PatientRecordFactory.fromInputs(inputData.clinical, allTests)
@@ -88,6 +91,26 @@ class MolecularInterpreterApplication(private val config: MolecularInterpreterCo
                 MolecularRecordAnnotator(KnownEventResolverFactory.create(serveRecord.knownEvents())),
                 listOf(EvidenceAnnotatorFactory.createMolecularRecordAnnotator(serveRecord, inputData.doidEntry, tumorDoids, patientGender))
             ).run(listOf(inputData.orange))
+        } else {
+            emptyList()
+        }
+    }
+
+    private fun interpretFindingsRecord(
+        tumorDoids: Set<String>,
+        inputData: MolecularInterpreterInputData,
+        patientGender: Gender?
+    ): List<MolecularTest> {
+        return if (inputData.findings != null) {
+            val findingsRefGenomeVersion = fromFindingsRefGenomeVersion(inputData.findings.metaProperties.refGenomeVersion)
+            val serveRecord = selectForRefGenomeVersion(inputData.serveDatabase, findingsRefGenomeVersion)
+
+            logger.info { "Interpreting findings record" }
+            MolecularInterpreter(
+                FindingsExtractor(inputData.geneFilter),
+                MolecularRecordAnnotator(KnownEventResolverFactory.create(serveRecord.knownEvents())),
+                listOf(EvidenceAnnotatorFactory.createMolecularRecordAnnotator(serveRecord, inputData.doidEntry, tumorDoids, patientGender))
+            ).run(listOf(inputData.findings))
         } else {
             emptyList()
         }
